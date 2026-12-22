@@ -1,7 +1,7 @@
-"""26.3 OverworldBiomeBuilder → multi_noise biome entries.
+"""26.4 OverworldBiomeBuilder → multi_noise biome entries.
 
-Port of net.minecraft.world.level.biome.OverworldBiomeBuilder (client 26.3).
-Noise JSON is read from the 26.3 client jar by gen_blood_world_worldgen.py.
+Port of net.minecraft.world.level.biome.OverworldBiomeBuilder.
+Noise JSON is read from the 26.4 client jar by gen_blood_world_worldgen.py.
 Used so Blood World can keep overworld climate and splice nether biomes in.
 """
 from __future__ import annotations

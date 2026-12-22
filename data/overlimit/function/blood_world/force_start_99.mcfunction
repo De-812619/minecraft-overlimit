@@ -1,4 +1,3 @@
-# テスト用。夜にしてイベントを強制開始し、撃破点を 99 にする。
 execute if score #bw_active overlimit.const matches 1 run return run tellraw @s {"translate": "overlimit.cmd.bw_active","color":"red"}
 execute store result score #bm_diff overlimit.const run difficulty
 execute if score #bm_diff overlimit.const matches 0 run tellraw @s {"translate": "overlimit.cmd.peaceful_mobs","color":"red"}

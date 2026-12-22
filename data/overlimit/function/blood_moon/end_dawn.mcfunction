@@ -7,4 +7,3 @@ function overlimit:stats/lose {holder:"#stat_bm_loss"}
 function overlimit:blood_moon/end
 function overlimit:pressure/add_1
 scoreboard players operation #pressure_skip_day overlimit.const = #bm_daynow overlimit.const
-

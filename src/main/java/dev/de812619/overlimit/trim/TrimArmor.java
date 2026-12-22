@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.trim;
 
+
+import dev.de812619.overlimit.combat.HotTick;
+import dev.de812619.overlimit.combat.Scores;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -26,11 +29,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * トリム枚数は防具が変わったときだけ数え、属性の付け直しは差分のときだけ行う。
- * 暗視・暗闇解除・エメラルドオーラ・スコア減衰は装備者だけを 2 tick ごとに見る。
- */
-final class TrimArmor {
+public final class TrimArmor {
 	private static final String[] MATERIALS = {
 		"iron", "gold", "diamond", "netherite", "copper", "redstone",
 		"lapis", "emerald", "amethyst", "quartz", "resin"
@@ -49,7 +48,7 @@ final class TrimArmor {
 	private TrimArmor() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(TrimArmor::onEndTick);
 		ServerEntityEvents.ENTITY_LOAD.register(TrimArmor::onLoad);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {

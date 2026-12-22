@@ -1,4 +1,3 @@
-# {holder:"#stat_bm_wins",event:1}
 $scoreboard players add $(holder) overlimit.const 1
 $scoreboard players set #reward_event overlimit.const $(event)
 function overlimit:stats/refresh_ul_boost

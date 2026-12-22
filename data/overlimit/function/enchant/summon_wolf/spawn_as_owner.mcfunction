@@ -1,4 +1,3 @@
-# @s = owning player. Hit location tagged overlimit.hit_loc.
 tag @s add overlimit.summoning
 
 scoreboard players set #wolves overlimit.const 0

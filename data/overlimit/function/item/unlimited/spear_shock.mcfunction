@@ -1,4 +1,3 @@
-# @s = 止めるMob。速度倍率-1はレジン装飾で確認済み。
 damage @s 3 minecraft:player_attack by @p[tag=overlimit.ul.atk]
 effect give @s minecraft:slowness 2 6 false
 attribute @s minecraft:movement_speed modifier remove overlimit:ul.para

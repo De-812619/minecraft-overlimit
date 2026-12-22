@@ -1,4 +1,3 @@
-# @s = 斬撃 marker。視線方向へ合計5ブロック進む。
 scoreboard players add @s overlimit.ul.life 1
 execute unless block ~ ~ ~ #minecraft:replaceable run return run kill @s
 particle minecraft:sweep_attack ~ ~ ~ 0.2 0.15 0.2 0 2 force

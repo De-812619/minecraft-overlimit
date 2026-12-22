@@ -1,4 +1,3 @@
-# @s = 斬撃 marker
 data modify storage overlimit:ul owner set from entity @s data.Owner
 scoreboard players operation #ul_sid overlimit.const = @s overlimit.ul.sid
 tag @a remove overlimit.ul.attacker

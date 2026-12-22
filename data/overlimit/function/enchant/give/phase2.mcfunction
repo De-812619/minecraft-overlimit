@@ -1,4 +1,3 @@
-# テスト用: Phase2 エンチャント付き装備（26.2: enchantments は flat map）
 give @s minecraft:netherite_axe[minecraft:enchantments={"overlimit:impact":1}]
 give @s minecraft:bow[minecraft:enchantments={"overlimit:summon_wolf":1}]
 give @s minecraft:crossbow[minecraft:enchantments={"overlimit:summon_wolf":1}]

@@ -1,4 +1,3 @@
-# Spawn friendly copy from #necro_type at @s (killer position / call site). Prefer killer feet.
 execute if score #necro_type overlimit.const matches 1 run summon minecraft:blaze ~ ~ ~ {Tags:["overlimit.summon","overlimit.necro","overlimit.necro_new"],PersistenceRequired:1b}
 execute if score #necro_type overlimit.const matches 2 run summon minecraft:bogged ~ ~ ~ {Tags:["overlimit.summon","overlimit.necro","overlimit.necro_new"],PersistenceRequired:1b}
 execute if score #necro_type overlimit.const matches 3 run summon minecraft:breeze ~ ~ ~ {Tags:["overlimit.summon","overlimit.necro","overlimit.necro_new"],PersistenceRequired:1b}

@@ -1,4 +1,3 @@
-# この OW 門と 1:1。先に対座標を載せてから送る（上空で生成待ちしない）。
 tag @s add overlimit.portal_arrive
 scoreboard players set @s overlimit.portal_wait 0
 function overlimit:portal/dest_from_ow

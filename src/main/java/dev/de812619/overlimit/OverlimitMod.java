@@ -1,5 +1,27 @@
 package dev.de812619.overlimit;
 
+
+import dev.de812619.overlimit.combat.Attrition;
+import dev.de812619.overlimit.combat.HotTick;
+import dev.de812619.overlimit.combat.PlayerPulse;
+import dev.de812619.overlimit.combat.Scores;
+import dev.de812619.overlimit.command.OverlimitCommands;
+import dev.de812619.overlimit.enchant.AstralFlow;
+import dev.de812619.overlimit.enchant.Berserker;
+import dev.de812619.overlimit.enchant.CatFoot;
+import dev.de812619.overlimit.enchant.Clairvoyance;
+import dev.de812619.overlimit.enchant.HyperDig;
+import dev.de812619.overlimit.enchant.LightGravity;
+import dev.de812619.overlimit.enchant.PlayerHeal;
+import dev.de812619.overlimit.enchant.SkyWalk;
+import dev.de812619.overlimit.event.MobRank;
+import dev.de812619.overlimit.event.NetherizeRows;
+import dev.de812619.overlimit.event.PortalGate;
+import dev.de812619.overlimit.trim.TrimArmor;
+import dev.de812619.overlimit.trim.TrimGold;
+import dev.de812619.overlimit.trim.TrimQuartz;
+import dev.de812619.overlimit.trim.TrimResin;
+import dev.de812619.overlimit.world.BloodWorldWeather;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -26,10 +48,8 @@ public final class OverlimitMod implements ModInitializer {
 		Identifier.fromNamespaceAndPath("overlimit", "blood_world")
 	);
 
-	/** DnT 6.x の fabric.mod.json id。データパック単体の zip にはこの id は無い。 */
 	private static final String DNT_MOD_ID = "mr_dungeons_andtaverns";
 
-	/** ブラッドムーン中のその次元だけ、敵対の自然湧きを止める。 */
 	public static boolean blockMonsterSpawns(ServerLevel level) {
 		MinecraftServer server = level.getServer();
 		ResourceKey<Level> dimension = level.dimension();
@@ -73,13 +93,9 @@ public final class OverlimitMod implements ModInitializer {
 		BloodWorldWeather.register();
 		PortalGate.register();
 		OverlimitCommands.register();
-		LOGGER.info("Overlimit phase 11: rank mobs when they load, attrition on combat damage");
+		LOGGER.info("Overlimit initialized");
 	}
 
-	/**
-	 * DnT のチェスト上書きは {@code nova_structures} の改造やタグを参照する。
-	 * 常時データパックに置くと、DnT が無い 26.3 ではロードに失敗する。
-	 */
 	private static void registerDntBonusPack() {
 		if (!FabricLoader.getInstance().isModLoaded(DNT_MOD_ID)) {
 			LOGGER.info("Dungeons and Taverns is not loaded; DnT chest bonus pack stays off");

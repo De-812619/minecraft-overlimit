@@ -1,4 +1,3 @@
-# scripts/gen_title_loot.py
 execute if score #tier overlimit.const matches 21.. run return fail
 execute if score #tier overlimit.const matches 1 run advancement grant @s only overlimit:title/danger 200
 execute if score #tier overlimit.const matches 2 run advancement grant @s only overlimit:title/danger 400

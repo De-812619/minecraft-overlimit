@@ -1,4 +1,3 @@
-# @s = new wolf
 tag @s remove overlimit.summon_new
 scoreboard players set @s overlimit.summon.life 200
 team join overlimit @s

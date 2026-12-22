@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.combat;
 
+
+import dev.de812619.overlimit.OverlimitMod;
+import dev.de812619.overlimit.entity.GoldenGolem;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.functions.CommandFunction;
 import net.minecraft.core.registries.Registries;
@@ -27,11 +30,7 @@ import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-/**
- * 毎tickの広域 {@code @e} の代わりに、読み込まれた対象だけを見て既存関数を実行する。
- * スコア目標名・タグ名・関数名はデータパックと同じ。
- */
-final class HotTick {
+public final class HotTick {
 	private static final TagKey<EntityType<?>> CAN_BE_DANGER = TagKey.create(
 		Registries.ENTITY_TYPE,
 		Identifier.fromNamespaceAndPath("overlimit", "can_be_danger")
@@ -56,26 +55,26 @@ final class HotTick {
 	private HotTick() {
 	}
 
-	static void clear() {
+	public static void clear() {
 		WATCHED.clear();
 		MISSING.clear();
 	}
 
-	static Entity[] snapshot() {
+	public static Entity[] snapshot() {
 		return WATCHED.toArray(Entity[]::new);
 	}
 
-	static void onLoad(Entity entity, ServerLevel world) {
+	public static void onLoad(Entity entity, ServerLevel world) {
 		if (shouldWatch(world, entity)) {
 			WATCHED.add(entity);
 		}
 	}
 
-	static void onUnload(Entity entity, ServerLevel world) {
+	public static void onUnload(Entity entity, ServerLevel world) {
 		WATCHED.remove(entity);
 	}
 
-	static void onEndTick(MinecraftServer server) {
+	public static void onEndTick(MinecraftServer server) {
 		if (WATCHED.isEmpty()) {
 			return;
 		}
@@ -282,7 +281,7 @@ final class HotTick {
 		return info == null ? 0 : info.value();
 	}
 
-	static void run(MinecraftServer server, Entity entity, String path) {
+	public static void run(MinecraftServer server, Entity entity, String path) {
 		if (!(entity.level() instanceof ServerLevel level)) {
 			return;
 		}

@@ -1,18 +1,13 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.entity;
 
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import dev.de812619.overlimit.mixin.IronGolemFlagsAccessor;
 
-/**
- * ゴールデンゴーレムはバニラのアイアンゴーレムのまま。
- * 描画用の印は、プレイヤー作成フラグと同じ同期バイトの bit 1。
- * エンティティタグはクライアントへ届かない。
- */
 public final class GoldenGolem {
 	public static final String TAG = "overlimit.golden_golem";
-	static final byte FLAG = 0x2;
+	public static final byte FLAG = 0x2;
 
 	private GoldenGolem() {
 	}

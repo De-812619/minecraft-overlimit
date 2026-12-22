@@ -1,4 +1,3 @@
-# いま入ったオーバーワールドの門を帰り先にする。
 scoreboard players set @s overlimit.ow_has 1
 execute store result score @s overlimit.owx run data get entity @s Pos[0]
 execute store result score @s overlimit.owy run data get entity @s Pos[1]

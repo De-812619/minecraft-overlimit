@@ -1,5 +1,7 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.enchant;
 
+
+import dev.de812619.overlimit.combat.HotTick;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -14,11 +16,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
-/**
- * 猫足：地面にいるときのみジャンプ力 +0.2。
- * クリーパー沈静は 4 tick に 1 回、装備者の周囲だけを見る。復帰は沈静タグ付き個体だけ。
- */
-final class CatFoot {
+public final class CatFoot {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "cat_foot");
 	private static final Identifier MODIFIER_ID =
@@ -32,7 +30,7 @@ final class CatFoot {
 	private CatFoot() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(CatFoot::onTick);
 	}
 
@@ -45,12 +43,11 @@ final class CatFoot {
 			if (attr == null) continue;
 
 			if (!hasEnchant) {
-				// 靴を外したら即削除
+
 				removeModifier(attr);
 				continue;
 			}
 
-			// 本物の地面にいるときだけ付与（空中では外す）
 			if (player.onGround()) {
 				if (!attr.hasModifier(MODIFIER_ID)) {
 					attr.addOrUpdateTransientModifier(

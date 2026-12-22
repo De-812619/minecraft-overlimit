@@ -1,4 +1,3 @@
-# scripts/gen_title_loot.py
 advancement revoke @s only overlimit:title/hook_disaster
 advancement grant @s only overlimit:title/root kill
 scoreboard players add @s overlimit.tk.disa 1

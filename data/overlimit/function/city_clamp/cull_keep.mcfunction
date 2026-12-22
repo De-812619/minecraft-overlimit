@@ -1,4 +1,3 @@
-# @s = プレイヤー。モブ整数座標 #cc_cx/cy/cz が残す距離なら #cc_keep=1
 execute store result score #cc_px overlimit.const run data get entity @s Pos[0]
 execute store result score #cc_py overlimit.const run data get entity @s Pos[1]
 execute store result score #cc_pz overlimit.const run data get entity @s Pos[2]

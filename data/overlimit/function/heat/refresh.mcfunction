@@ -1,4 +1,3 @@
-# #heat (0..5) から BM/NO 用の閾値・予算をセットする
 execute if score #heat overlimit.const matches 0 run return run function overlimit:heat/refresh_0
 execute if score #heat overlimit.const matches 1 run return run function overlimit:heat/refresh_1
 execute if score #heat overlimit.const matches 2 run return run function overlimit:heat/refresh_2

@@ -33,13 +33,25 @@ processResources {
 	from('pack.mcmeta')
 	from('data') {
 		into 'data'
+		exclude 'overlimit/loot_table/test/**'
+		exclude 'overlimit/function/enchant/anvil_cap/give_test.mcfunction'
+		exclude 'overlimit/function/enchant/astral_flow/test_drain.mcfunction'
+		exclude 'overlimit/function/enchant/give/all_phase1.mcfunction'
+		exclude 'overlimit/function/enchant/give/phase*.mcfunction'
+		exclude 'overlimit/function/nether_raise/dbg_waypoint.mcfunction'
+		exclude 'overlimit/function/trim/debug.mcfunction'
+		exclude 'overlimit/function/trim/debug/**'
+		exclude 'overlimit/function/trim/give_test.mcfunction'
+		exclude '**/.DS_Store'
 	}
 	from('resourcepack/assets') {
 		into 'assets'
+		exclude '**/.DS_Store'
 	}
 	// DnT 導入時だけ OverlimitMod が有効にする。data/ には入れない。
 	from('dnt_pack') {
 		into 'resourcepacks/dnt'
+		exclude '**/.DS_Store'
 	}
 
 	def version = project.version

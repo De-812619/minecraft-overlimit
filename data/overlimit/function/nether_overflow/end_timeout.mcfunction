@@ -8,4 +8,3 @@ scoreboard players set #no_nethering overlimit.const 1
 function overlimit:nether_overflow/end
 function overlimit:nether_overflow/netherize
 function overlimit:heat/sub
-

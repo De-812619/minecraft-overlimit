@@ -1,4 +1,3 @@
-# @s = owning player. Position = spawn location.
 execute if score @s overlimit.necro_cd matches 1.. run return fail
 
 execute store result score #necro overlimit.const run data get entity @s SelectedItem.components."minecraft:enchantments"."overlimit:necromancy"

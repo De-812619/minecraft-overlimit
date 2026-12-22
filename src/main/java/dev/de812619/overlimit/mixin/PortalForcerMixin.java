@@ -1,6 +1,8 @@
 package dev.de812619.overlimit.mixin;
 
-import dev.de812619.overlimit.BloodGates;
+
+import dev.de812619.overlimit.event.BloodGates;
+import dev.de812619.overlimit.event.BloodGates;
 import java.util.Comparator;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;

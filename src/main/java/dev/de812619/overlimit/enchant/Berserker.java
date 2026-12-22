@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.enchant;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -14,11 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * バーサーカー：最大HPに対する欠損割合だけ近接攻撃力が上がる。
- * 欠損1%につき +1%、上限 +50%。吸収ハートは見ない。変化したときだけ付け替える。
- */
-final class Berserker {
+public final class Berserker {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "berserker");
 	private static final Identifier MODIFIER_ID =
@@ -30,7 +26,7 @@ final class Berserker {
 	private Berserker() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(Berserker::onTick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> LAST_PCT.clear());
 	}

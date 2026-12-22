@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.trim;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.registries.Registries;
@@ -13,10 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-/**
- * クォーツセット: バニラ相当クリ時に攻撃力の 15% を追加ダメージ。
- */
-final class TrimQuartz {
+public final class TrimQuartz {
 	private static final String SET_TAG = "overlimit.trim.set.quartz";
 	private static final String SUMMON_TAG = "overlimit.summon";
 	private static final TagKey<EntityType<?>> HOSTILE = TagKey.create(
@@ -25,13 +22,12 @@ final class TrimQuartz {
 	);
 	private static final float EXTRA_RATIO = 0.15f;
 
-	/** 追加ダメージ中の再入防止。 */
 	private static boolean applyingExtra;
 
 	private TrimQuartz() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(TrimQuartz::onDamage);
 	}
 
@@ -57,8 +53,7 @@ final class TrimQuartz {
 		}
 	}
 
-	/** バニラ {@code Player.attack} のクリティカル条件に近い判定。 */
-	static boolean isVanillaCrit(ServerPlayer player) {
+	public static boolean isVanillaCrit(ServerPlayer player) {
 		return player.fallDistance > 0.0
 			&& !player.onGround()
 			&& !player.onClimbable()

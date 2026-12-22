@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate over_limit_pack loot tables from the 26.3 client jar (+ DnT)."""
+"""Generate over_limit_pack loot tables from the 26.4 client jar (+ DnT)."""
 
 from __future__ import annotations
 
@@ -15,12 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_JAR = Path(
     "/Users/okanoueyuuichi/Library/Application Support/PrismLauncher/"
-    "libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar"
+    "libraries/com/mojang/minecraft/26.4/minecraft-26.4-client.jar"
 )
-# Dungeons and Taverns 6.0.1 (Fabric jar for 26.3). Local instance jar wins over download.
+# Dungeons and Taverns 6.2.0 (Fabric jar for 26.4). Local instance jar wins over download.
 DEFAULT_DNT_LOCAL = Path(
     "/Users/okanoueyuuichi/Library/Application Support/PrismLauncher/"
-    "instances/26.3/minecraft/mods/dungeons-and-taverns-6.0.1.jar"
+    "instances/26.4/minecraft/mods/dungeons-and-taverns-6.2.0.jar"
 )
 DEFAULT_DNT_URL = (
     "https://cdn.modrinth.com/data/tpehi7ww/versions/A6LcZGsV/"

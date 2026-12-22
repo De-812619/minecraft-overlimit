@@ -1,5 +1,7 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.trim;
 
+
+import dev.de812619.overlimit.combat.Scores;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -28,10 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * 樹脂: 水平速度ベースの静止防御と、レイキャスト視線での移動停止。
- */
-final class TrimResin {
+public final class TrimResin {
 	private static final String SET_TAG = "overlimit.trim.set.resin";
 	private static final String LOOK_STOP_TAG = "overlimit.trim.look_stop";
 	private static final String SUMMON_TAG = "overlimit.summon";
@@ -48,13 +47,12 @@ final class TrimResin {
 	private static final double LOOK_RANGE = 12.0;
 	private static final int LOOK_LINGER_TICKS = 5;
 
-	/** 視線停止中エンティティ → 残り linger tick。 */
 	private static final Map<UUID, Integer> lookLinger = new HashMap<>();
 
 	private TrimResin() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(TrimResin::onEndTick);
 	}
 

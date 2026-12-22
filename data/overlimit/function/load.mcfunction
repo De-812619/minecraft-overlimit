@@ -1,4 +1,3 @@
-# Phase 0 — scoreboards / team
 scoreboard objectives add overlimit.xp_wait dummy
 scoreboard objectives add overlimit.cd.absolute dummy
 scoreboard objectives add overlimit.cd.ul_royal dummy
@@ -173,8 +172,6 @@ scoreboard players set @a overlimit.portal_cd 0
 scoreboard players set @a overlimit.portal_charge 0
 kill @e[type=minecraft:armor_stand,tag=overlimit.bw_search]
 
-
-# Hyper dig look buffer (parent_quest_pack AoE と同型)
 scoreboard objectives add overlimit.hd_x dummy
 scoreboard objectives add overlimit.hd_y dummy
 scoreboard objectives add overlimit.hd_z dummy
@@ -327,16 +324,13 @@ scoreboard players set @a overlimit.cat_jump 0
 scoreboard players set @a overlimit.cat_mute 0
 scoreboard players set @a overlimit.cat_boost 0
 
-# Old cat_foot decoys (string farm). Safe to run every reload.
 execute as @e[type=minecraft:cat,tag=overlimit.cat_decoy] run function overlimit:enchant/cat_foot/discard_decoy
 kill @e[type=minecraft:item_display,tag=overlimit.ul.tri_vis]
 function overlimit:maintenance/clear_void_origin
 
-# 旧トーテム基盤の護符／静寂トーテムを新しいベースアイテムへ
 execute as @a run function overlimit:item/migrate_legacy_totem
 execute as @a run function overlimit:item/migrate_legacy_knowledge_book
 
-# Fabric: #minecraft:tick と schedule の両方。同じ gametime は tick 側で一度だけ通す
 function overlimit:trim/init
 tag @e[scores={overlimit.ul.para=1..}] add overlimit.ul.para
 schedule function overlimit:tick_loop 1t replace

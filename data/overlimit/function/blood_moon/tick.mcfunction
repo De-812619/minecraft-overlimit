@@ -1,4 +1,3 @@
-# ブラッドムーン — 毎tick（オーバーワールドの時計で判定）
 function overlimit:blood_moon/read_time
 
 execute unless score #bm_daynow overlimit.const = #bm_day overlimit.const run scoreboard players set #bm_checked overlimit.const 0

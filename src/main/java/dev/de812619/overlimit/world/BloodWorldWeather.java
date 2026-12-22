@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.world;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.registries.Registries;
@@ -9,11 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.level.Level;
 
-/**
- * 26.3 の天候データはサーバー全体で一つ。ブラッドワールドの雨レベルだけを 0 に戻す。
- * オーバーワールドの雨はそのまま。誰もいないあいだも、このディメンションの雨は溜めない。
- */
-final class BloodWorldWeather {
+public final class BloodWorldWeather {
 	private static final ResourceKey<Level> BLOOD_WORLD = ResourceKey.create(
 		Registries.DIMENSION,
 		Identifier.fromNamespaceAndPath("overlimit", "blood_world")
@@ -22,7 +18,7 @@ final class BloodWorldWeather {
 	private BloodWorldWeather() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_LEVEL_TICK.register(BloodWorldWeather::onEndWorldTick);
 	}
 

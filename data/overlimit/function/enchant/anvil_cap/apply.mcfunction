@@ -1,6 +1,3 @@
-# 金床後（repair_cost が 1 以上）の上限超えバニラエンチャントを max_level へ戻す
-# *[minecraft:repair_cost] は 0（デフォルト）にも当たるので、値を読んで 1.. だけ対象にする
-
 execute store result score #rc overlimit.const run data get entity @s Inventory[{Slot:0b}].components."minecraft:repair_cost"
 execute if score #rc overlimit.const matches 1.. run item modify entity @s container.0 overlimit:cap_vanilla_levels
 execute store result score #rc overlimit.const run data get entity @s Inventory[{Slot:1b}].components."minecraft:repair_cost"

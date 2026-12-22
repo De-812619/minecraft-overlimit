@@ -1,4 +1,3 @@
-# テスト用。夜にしてイベントを強制開始する。
 execute if score #bm_active overlimit.const matches 1 run return run tellraw @s {"translate": "overlimit.cmd.bm_active","color":"red"}
 execute if score #no_active overlimit.const matches 1 run return run tellraw @s {"translate": "overlimit.cmd.during_no_bm","color":"red"}
 execute store result score #bm_diff overlimit.const run difficulty

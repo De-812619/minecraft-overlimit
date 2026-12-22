@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy vanilla overworld noise, shift X/Z so Blood World is not a 1:1 clone.
 
-26.3 has no per-dimension seed (removed in 1.19). Adding a large shift to
+26.4 has no per-dimension seed (removed in 1.19). Adding a large shift to
 climate/terrain noise samples a different slice of the same world seed.
 
 Also splices nether biomes into Blood World's climate (desert/jungle/swamp/

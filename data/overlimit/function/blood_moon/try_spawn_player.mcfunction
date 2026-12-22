@@ -1,4 +1,3 @@
-# @s = overworld player. 1体。失敗したら別方向を最大4回。
 scoreboard players set #bm_spawned overlimit.const 0
 execute if predicate overlimit:in_trial_chambers run return fail
 execute if biome ~ ~ ~ minecraft:deep_dark run return fail

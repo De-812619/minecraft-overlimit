@@ -1,4 +1,3 @@
-# ブラッドワールド: DISASTER 1% / CRISIS 5% / DANGER 15% / WARNING 79%
 execute store result score #roll overlimit.const run random value 0..99
 execute if score #roll overlimit.const matches 0 run function overlimit:mob/make_disaster
 execute if score #roll overlimit.const matches 1..5 run function overlimit:mob/make_crisis

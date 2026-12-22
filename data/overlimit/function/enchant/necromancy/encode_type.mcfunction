@@ -1,4 +1,3 @@
-# @s = source mob. Write type id into #necro_type.
 scoreboard players set #necro_type overlimit.const 0
 execute if entity @s[type=minecraft:blaze] run scoreboard players set #necro_type overlimit.const 1
 execute if entity @s[type=minecraft:bogged] run scoreboard players set #necro_type overlimit.const 2

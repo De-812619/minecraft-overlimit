@@ -1,4 +1,3 @@
-# 半径 4・Y ±2。中央から外側へ（農場はすぐヒットして return）
 execute if block ~0 ~0 ~0 minecraft:spawner run return 1
 execute if block ~0 ~-1 ~0 minecraft:spawner run return 1
 execute if block ~0 ~1 ~0 minecraft:spawner run return 1

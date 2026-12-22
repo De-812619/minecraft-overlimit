@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.event;
 
+
+import dev.de812619.overlimit.combat.HotTick;
+import dev.de812619.overlimit.combat.Scores;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -14,13 +17,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-/**
- * 読み込まれた未強化モブを、その tick の終わりに {@code mob/scan} へ渡す。
- * 階級・体力・装備の中身は関数のまま。名前付きは関数側が外す。
- * ネザーレイズとシティクランプは召喚関数が階級を付けるので、ここでは触らない。
- * ブラッドムーン中は、間引きが残す距離に入ってから {@code mob/scan} する。
- */
-final class MobRank {
+public final class MobRank {
 	private static final ResourceKey<Level> BLOOD_WORLD = ResourceKey.create(
 		Registries.DIMENSION,
 		Identifier.fromNamespaceAndPath("overlimit", "blood_world")
@@ -36,11 +33,11 @@ final class MobRank {
 	private MobRank() {
 	}
 
-	static void clear() {
+	public static void clear() {
 		PENDING.clear();
 	}
 
-	static void onLoad(Entity entity, ServerLevel world) {
+	public static void onLoad(Entity entity, ServerLevel world) {
 		if (!entity.getType().builtInRegistryHolder().is(CAN_BE_DANGER)) {
 			return;
 		}
@@ -50,11 +47,11 @@ final class MobRank {
 		PENDING.add(entity);
 	}
 
-	static void onUnload(Entity entity, ServerLevel world) {
+	public static void onUnload(Entity entity, ServerLevel world) {
 		PENDING.remove(entity);
 	}
 
-	static void onEndTick(MinecraftServer server) {
+	public static void onEndTick(MinecraftServer server) {
 		if (PENDING.isEmpty()) {
 			return;
 		}
@@ -80,7 +77,6 @@ final class MobRank {
 		}
 	}
 
-	/** 遠い自然湧きをブラッドムーンに入れると、間引きで消えて近くの頭数を食う。 */
 	private static boolean waitForKeep(MinecraftServer server, Entity entity) {
 		if (!(entity.level() instanceof ServerLevel level)) {
 			return false;
@@ -91,7 +87,6 @@ final class MobRank {
 		return bloodMoon && !EventMobs.withinKeep(entity);
 	}
 
-	/** すでに階級がある個体と、専用の抽選を持つウェーブは渡さない。 */
 	private static boolean skip(Entity entity) {
 		Set<String> tags = entity.entityTags();
 		return tags.contains("overlimit.scanned")

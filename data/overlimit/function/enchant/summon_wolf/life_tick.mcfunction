@@ -1,4 +1,3 @@
-# Summon lifetime tick（@s = 召喚体）
 execute if entity @s[tag=overlimit.summon_wolf] store result score #hp overlimit.const run data get entity @s Health 10
 execute if entity @s[tag=overlimit.summon_wolf] if score #hp overlimit.const matches ..15 run data remove entity @s Owner
 

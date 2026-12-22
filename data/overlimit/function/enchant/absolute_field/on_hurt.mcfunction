@@ -1,4 +1,3 @@
-# @s = hurt player (absolute_field wearer). CD 5s = 100 ticks. r=3 knockback, no damage.
 execute if score @s overlimit.cd.absolute matches 1.. run return fail
 scoreboard players set @s overlimit.cd.absolute 100
 tag @s add overlimit.kb_center

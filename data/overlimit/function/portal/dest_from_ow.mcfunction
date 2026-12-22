@@ -1,4 +1,3 @@
-# OW 門 (x,z) → BW (x*8, z*8)。Y は着地後に合わせる。境界はワールドボーダー内に丸める。
 scoreboard players operation @s overlimit.bwx = @s overlimit.owx
 scoreboard players operation @s overlimit.bwz = @s overlimit.owz
 scoreboard players operation @s overlimit.bwx *= #bw_scale overlimit.const

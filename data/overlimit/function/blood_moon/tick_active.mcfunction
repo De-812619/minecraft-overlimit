@@ -1,4 +1,3 @@
-# 朝判定より先に撃破点を確定する（100体と朝が同tickだと報酬が落ちる）
 function overlimit:blood_moon/credit_pending
 overlimit event_mobs ow_credit
 execute unless score #bm_active overlimit.const matches 1 run return fail

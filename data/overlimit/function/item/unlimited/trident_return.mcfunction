@@ -1,4 +1,3 @@
-# 忠誠の帰還中だけ。バニラ加速 0.05×忠誠3 の 1.5 倍になるよう、向きへ 0.075 を足す。
 execute if data entity @s {inGround:1b} run return fail
 execute unless data entity @s {DealtDamage:1b} run return fail
 execute on origin run tag @s add overlimit.ul.ret

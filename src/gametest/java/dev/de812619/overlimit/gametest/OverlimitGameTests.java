@@ -11,9 +11,6 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 
 import java.util.List;
 
-/**
- * Over Limit の最小回帰テスト（ディメンション・主要関数・コマンド・Mobロードの疎通確認）。
- */
 public class OverlimitGameTests {
 
 	@GameTest

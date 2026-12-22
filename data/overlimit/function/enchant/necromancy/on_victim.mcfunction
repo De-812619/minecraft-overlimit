@@ -1,4 +1,3 @@
-# @s = victim. Remember type for upcoming kill (no CustomName filter).
 execute if entity @s[type=#overlimit:necromancy_exclude] run return fail
 execute if entity @s[tag=overlimit.elite] run return fail
 execute if entity @s[tag=overlimit.summon] run return fail

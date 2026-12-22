@@ -1,4 +1,3 @@
-# チャンクが載らない。帰り門へ戻し、待ちを解除する。
 tellraw @s {"translate": "overlimit.msg.portal.stuck","color":"red"}
 execute if predicate overlimit:in_blood_world if score @s overlimit.ow_has matches 1 run function overlimit:portal/return_ow
 function overlimit:portal/release

@@ -26,10 +26,8 @@ public final class OverlimitMod implements ModInitializer {
 		Identifier.fromNamespaceAndPath("overlimit", "blood_world")
 	);
 
-	/** DnT 6.x の fabric.mod.json id。データパック単体の zip にはこの id は無い。 */
 	private static final String DNT_MOD_ID = "mr_dungeons_andtaverns";
 
-	/** ブラッドムーン中のその次元だけ、敵対の自然湧きを止める。 */
 	public static boolean blockMonsterSpawns(ServerLevel level) {
 		MinecraftServer server = level.getServer();
 		ResourceKey<Level> dimension = level.dimension();
@@ -76,10 +74,6 @@ public final class OverlimitMod implements ModInitializer {
 		LOGGER.info("Overlimit phase 11: rank mobs when they load, attrition on combat damage");
 	}
 
-	/**
-	 * DnT のチェスト上書きは {@code nova_structures} の改造やタグを参照する。
-	 * 常時データパックに置くと、DnT が無い 26.3 ではロードに失敗する。
-	 */
 	private static void registerDntBonusPack() {
 		if (!FabricLoader.getInstance().isModLoaded(DNT_MOD_ID)) {
 			LOGGER.info("Dungeons and Taverns is not loaded; DnT chest bonus pack stays off");

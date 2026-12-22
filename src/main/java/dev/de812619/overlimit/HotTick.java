@@ -27,10 +27,6 @@ import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-/**
- * 毎tickの広域 {@code @e} の代わりに、読み込まれた対象だけを見て既存関数を実行する。
- * スコア目標名・タグ名・関数名はデータパックと同じ。
- */
 final class HotTick {
 	private static final TagKey<EntityType<?>> CAN_BE_DANGER = TagKey.create(
 		Registries.ENTITY_TYPE,

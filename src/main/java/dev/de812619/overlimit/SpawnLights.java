@@ -20,10 +20,6 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * {@code near_light_aligned.mcfunction} と同じ順で {@code #overlimit:spawn_lights} を見る。
- * 光源ありは 1、無しは 0。読み取れないときは湧かない側（1）。
- */
 final class SpawnLights {
 	private static final TagKey<Block> SPAWN_LIGHTS = TagKey.create(
 		Registries.BLOCK,

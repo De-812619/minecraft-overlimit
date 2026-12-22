@@ -1,4 +1,3 @@
-# /reload 中にイベントが続いていた場合の霧・ボスバー復旧
 function overlimit:blood_moon/fog_on
 function overlimit:blood_moon/spawn_monsters_on
 function overlimit:blood_moon/weather_clear

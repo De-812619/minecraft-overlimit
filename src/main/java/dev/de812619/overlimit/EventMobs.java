@@ -16,10 +16,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.Set;
 
-/**
- * イベント中の種類なし {@code @e} の代わりに、読み込み済みの監視対象だけを見る。
- * 撃破点は朝判定より前の呼び出し位置のまま。
- */
 final class EventMobs {
 	private static final String BLOOD = "overlimit.blood_moon";
 	private static final String OW = "overlimit.bm_ow";
@@ -97,7 +93,6 @@ final class EventMobs {
 		return runTagged(ctx, "overlimit.cc_wave", null, "city_clamp/cull_one");
 	}
 
-	/** #no_alive・#no_ghast_alive をウェーブ個体数で書く。spawn_pulse / check_clear から呼ぶ。 */
 	static int noAlive(CommandContext<CommandSourceStack> ctx) {
 		MinecraftServer server = ctx.getSource().getServer();
 		int alive = 0;
@@ -115,10 +110,8 @@ final class EventMobs {
 		return 1;
 	}
 
-	/** 生存数に入れる半径。湧き（水平 16、高さ ±5）より広く、壁越しの発光が届く距離。 */
 	private static final double NR_KEEP_SQ = 32.0D * 32.0D;
 
-	/** #nr_alive・#nr_ghast_alive をウェーブ個体数で書く。 */
 	static int nrAlive(CommandContext<CommandSourceStack> ctx) {
 		MinecraftServer server = ctx.getSource().getServer();
 		int alive = 0;
@@ -135,7 +128,6 @@ final class EventMobs {
 		return 1;
 	}
 
-	/** ネザーにいるサバイバル／アドベンチャーから 32 マス以内。 */
 	private static boolean nrInKeep(Entity entity) {
 		if (!(entity.level() instanceof ServerLevel level)) return false;
 		for (ServerPlayer player : level.players()) {
@@ -147,7 +139,6 @@ final class EventMobs {
 		return false;
 	}
 
-	/** #cc_alive・#cc_ghast_alive をウェーブ個体数で書く。 */
 	static int ccAlive(CommandContext<CommandSourceStack> ctx) {
 		MinecraftServer server = ctx.getSource().getServer();
 		int alive = 0;
@@ -228,10 +219,6 @@ final class EventMobs {
 		return 1;
 	}
 
-	/**
-	 * 同じディメンションの非スペクテイターとの整数座標差。
-	 * 水平 16 以内は高さ不問。水平 25 以内かつ高さ ±8 も残す。両方の陣営タグがある個体は消さない。
-	 */
 	private static int cullNear(CommandContext<CommandSourceStack> ctx, String side, String other) {
 		MinecraftServer server = ctx.getSource().getServer();
 		List<ServerPlayer> players = server.getPlayerList().getPlayers();
@@ -247,7 +234,6 @@ final class EventMobs {
 		return 1;
 	}
 
-	/** 間引きが残す距離に、同じディメンションの非スペクテイターがいる。 */
 	static boolean withinKeep(Entity mob) {
 		if (!(mob.level() instanceof ServerLevel level)) {
 			return false;

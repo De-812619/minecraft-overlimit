@@ -1,5 +1,3 @@
-# Position = hit mob. Creeper-like blast: no block damage, no player damage/knock.
-# Entity radius = power 3 × 2 = 6.
 playsound minecraft:entity.generic.explode hostile @a[distance=..64] ~ ~ ~ 4 0.8
 particle minecraft:explosion_emitter ~ ~ ~ 0 0 0 0 1 force
 particle minecraft:explosion ~ ~ ~ 0.6 0.6 0.6 0.1 8 force

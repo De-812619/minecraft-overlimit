@@ -1,4 +1,3 @@
-# 見た目確認用。ステータスはネザライトのまま。
 loot give @s loot overlimit:unlimited_demon_helmet
 loot give @s loot overlimit:unlimited_demon_chestplate
 loot give @s loot overlimit:unlimited_demon_leggings

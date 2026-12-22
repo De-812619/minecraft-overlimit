@@ -14,10 +14,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * 金トリムセット: ピグリンの敵対解除を Java で安定化。
- * 金ヘルメット差し替え（見た目／piglin_safe_armor）はデータパックのまま。
- */
 final class TrimGold {
 	private static final String SET_TAG = "overlimit.trim.set.gold";
 	private static final String ANGER_SCORE = "overlimit.trim.anger";

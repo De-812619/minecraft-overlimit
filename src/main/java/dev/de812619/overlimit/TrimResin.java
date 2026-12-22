@@ -28,9 +28,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * 樹脂: 水平速度ベースの静止防御と、レイキャスト視線での移動停止。
- */
 final class TrimResin {
 	private static final String SET_TAG = "overlimit.trim.set.resin";
 	private static final String LOOK_STOP_TAG = "overlimit.trim.look_stop";
@@ -48,7 +45,6 @@ final class TrimResin {
 	private static final double LOOK_RANGE = 12.0;
 	private static final int LOOK_LINGER_TICKS = 5;
 
-	/** 視線停止中エンティティ → 残り linger tick。 */
 	private static final Map<UUID, Integer> lookLinger = new HashMap<>();
 
 	private TrimResin() {

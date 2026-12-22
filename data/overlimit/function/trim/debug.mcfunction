@@ -1,4 +1,3 @@
-# 装飾の数値検証。ゲーム内: /function overlimit:trim/debug
 tag @s add overlimit.trim.dbg
 function overlimit:trim/scan
 execute if entity @s[tag=overlimit.trim.set.emerald] at @s run function overlimit:trim/emerald/tick

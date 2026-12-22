@@ -1,4 +1,3 @@
-# 実行位置 = 視線の前方。向きはプレイヤーのまま。
 scoreboard players add #ul_seq overlimit.const 1
 summon minecraft:marker ~ ~ ~ {Tags:["overlimit.ul.slash","overlimit.ul.slash_new"]}
 data modify entity @n[type=minecraft:marker,tag=overlimit.ul.slash_new,distance=..2] data.Owner set from entity @s UUID

@@ -1,4 +1,3 @@
-# 実行位置 = 立てる空気（足元）。門Y±4 のみ。成功したら return 1。
 execute unless loaded ~ ~ ~ run return fail
 function overlimit:nether_overflow/read_gate_scores
 

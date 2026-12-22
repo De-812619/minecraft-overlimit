@@ -1,4 +1,3 @@
-# @s = 被弾プレイヤー。DEMON 3部位以上。CD 6秒。攻撃者へ6、範囲KB。
 execute if score @s overlimit.cd.ul_demon matches 1.. run return fail
 function overlimit:item/unlimited/armor_count
 execute unless score #ul_demon overlimit.const matches 3.. run return fail

@@ -1,4 +1,3 @@
-# テスト用: 連撃・バーサーカー・重力軽減
 give @s minecraft:netherite_sword[minecraft:enchantments={"overlimit:combo":1}]
 give @s minecraft:netherite_axe[minecraft:enchantments={"overlimit:combo":1}]
 give @s minecraft:netherite_chestplate[minecraft:enchantments={"overlimit:berserker":1}]

@@ -1,4 +1,3 @@
-# BM は 100 勝ごと、他イベントは 50 勝ごと。UNLIMITED スロットを 25% にする
 scoreboard players set #ul_boost overlimit.const 0
 scoreboard players set #ul_mod overlimit.const 0
 execute if score #reward_event overlimit.const matches 1 run scoreboard players operation #ul_mod overlimit.const = #stat_bm_wins overlimit.const

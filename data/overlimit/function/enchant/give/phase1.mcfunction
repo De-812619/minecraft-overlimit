@@ -1,5 +1,3 @@
-# テスト用: Phase1 エンチャント付き装備一式（26.2: enchantments は flat map）
-# アストラルフローは保留のため付与しない
 give @s minecraft:netherite_sword[minecraft:enchantments={"overlimit:void_break":1,"overlimit:apocalypse":1,"overlimit:soul_taker":1}]
 give @s minecraft:netherite_axe[minecraft:enchantments={"overlimit:void_break":1,"overlimit:apocalypse":1,"overlimit:gluttony":1}]
 give @s minecraft:netherite_spear[minecraft:enchantments={"overlimit:void_break":1,"overlimit:apocalypse":1,"overlimit:soul_taker":1}]

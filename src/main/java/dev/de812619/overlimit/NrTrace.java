@@ -7,10 +7,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
-/**
- * ネザーレイズのコア付け替えと湧きを、1秒に1行でサーバーログへ出す。
- * チャットには出さない。確認が終わったら呼び出しごと外す。
- */
 final class NrTrace {
 	private NrTrace() {
 	}

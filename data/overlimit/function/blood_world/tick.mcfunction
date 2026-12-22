@@ -1,4 +1,3 @@
-# ブラッドワールド — 毎tick（このディメンションの時計で判定）
 function overlimit:blood_world/clock_sync
 function overlimit:blood_world/read_time
 

@@ -1,4 +1,3 @@
-# scripts/gen_title_loot.py
 scoreboard players add @s overlimit.tp.cris 1
 scoreboard players operation #tier overlimit.const = @s overlimit.tp.cris
 scoreboard players operation #row overlimit.const = #tier overlimit.const

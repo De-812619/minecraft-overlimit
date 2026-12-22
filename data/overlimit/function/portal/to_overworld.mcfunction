@@ -1,4 +1,3 @@
-# 帰り先未登録。今の BW 門（または足元）を /8 して OW へ。
 tag @s add overlimit.portal_arrive
 scoreboard players set @s overlimit.portal_wait 0
 execute store result score @s overlimit.owx run data get entity @s Pos[0]

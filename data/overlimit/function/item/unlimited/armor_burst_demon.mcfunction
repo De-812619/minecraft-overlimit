@@ -1,4 +1,3 @@
-# 禍々しいオーラ：魂炎と闇の噴き出し。
 function overlimit:item/unlimited/armor_burst
 particle minecraft:flash{color:[0.42,0.05,0.08,1.0]} ~ ~1 ~ 0 0 0 0 1 force
 particle minecraft:soul ~ ~1.1 ~ 2.2 0.45 2.2 0.03 36 force

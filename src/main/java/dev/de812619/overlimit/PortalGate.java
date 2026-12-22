@@ -16,10 +16,6 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-/**
- * 泣く黒曜石の門マーカー。枠が壊れたら消し、内側が空ならネザーポータルを置く。
- * 立ち位置と転送はバニラのポータル処理。行き先は {@link BloodGates}。
- */
 final class PortalGate {
 	private static final String PORTAL = "overlimit.bw_portal";
 	private static final String PORTAL_X = "overlimit.bw_portal_x";
@@ -82,7 +78,6 @@ final class PortalGate {
 		}
 	}
 
-	/** 旧仕様の溜め（減速・吐き気）が残っていたら外す。 */
 	private static void releaseOldCharge(MinecraftServer server) {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (player.entityTags().contains(HELD) && !player.entityTags().contains(ARRIVE)) {

@@ -15,10 +15,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 
-/**
- * 千里眼：スニーク中、半径 32 の敵対に発光を付ける。
- * 残り時間がある個体は付け直さない。
- */
 final class Clairvoyance {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "clairvoyance");

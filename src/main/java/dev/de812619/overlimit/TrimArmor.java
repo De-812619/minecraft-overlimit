@@ -26,10 +26,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * トリム枚数は防具が変わったときだけ数え、属性の付け直しは差分のときだけ行う。
- * 暗視・暗闇解除・エメラルドオーラ・スコア減衰は装備者だけを 2 tick ごとに見る。
- */
 final class TrimArmor {
 	private static final String[] MATERIALS = {
 		"iron", "gold", "diamond", "netherite", "copper", "redstone",

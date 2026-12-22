@@ -1,4 +1,3 @@
-# 高さマップが外れた地点だけ、もう一度地表へ合わせて試す。足元Yへは出さない。
 execute if score #bm_wave overlimit.const >= #bm_spawn_burst overlimit.const run return fail
 scoreboard players set #bm_spawned overlimit.const 0
 scoreboard players set #bm_lit overlimit.const 0

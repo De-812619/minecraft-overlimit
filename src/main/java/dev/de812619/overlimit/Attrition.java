@@ -9,10 +9,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
-/**
- * イベント中の消耗。戦闘由来の被弾のうち約 35% で、既存の削り関数を実行する。
- * 量は脅威指数、鉄トリム半減、音消しは関数側。
- */
 final class Attrition {
 	private Attrition() {
 	}

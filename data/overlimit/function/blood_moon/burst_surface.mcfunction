@@ -1,4 +1,3 @@
-# @s = player. 実行位置 = その列の地表。プレイヤー高さから大きく外れた谷底・山頂には出さない。
 execute unless loaded ~ ~ ~ run return fail
 execute if entity @a[distance=..5] run return fail
 execute unless entity @s[distance=..48] run return fail

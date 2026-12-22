@@ -1,4 +1,3 @@
-# @s = エンドシティ内のプレイヤー。会場は足元、原点は精密 locate 4回。
 execute store result score #cc_px overlimit.const run data get entity @s Pos[0]
 execute store result score #cc_py overlimit.const run data get entity @s Pos[1]
 execute store result score #cc_pz overlimit.const run data get entity @s Pos[2]

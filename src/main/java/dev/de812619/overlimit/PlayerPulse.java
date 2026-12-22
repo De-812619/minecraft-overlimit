@@ -12,10 +12,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * プレイヤーごとのクールダウン減算。
- * 強化の抽選は {@link MobRank}。スコア名はデータパックのまま。表示パーティクルは本人にだけ送る。
- */
 final class PlayerPulse {
 	private PlayerPulse() {
 	}

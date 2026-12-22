@@ -13,9 +13,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-/**
- * クォーツセット: バニラ相当クリ時に攻撃力の 15% を追加ダメージ。
- */
 final class TrimQuartz {
 	private static final String SET_TAG = "overlimit.trim.set.quartz";
 	private static final String SUMMON_TAG = "overlimit.summon";
@@ -25,7 +22,6 @@ final class TrimQuartz {
 	);
 	private static final float EXTRA_RATIO = 0.15f;
 
-	/** 追加ダメージ中の再入防止。 */
 	private static boolean applyingExtra;
 
 	private TrimQuartz() {
@@ -57,7 +53,6 @@ final class TrimQuartz {
 		}
 	}
 
-	/** バニラ {@code Player.attack} のクリティカル条件に近い判定。 */
 	static boolean isVanillaCrit(ServerPlayer player) {
 		return player.fallDistance > 0.0
 			&& !player.onGround()

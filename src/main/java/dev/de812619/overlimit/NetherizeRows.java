@@ -9,10 +9,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * {@code netherize_row} を 1 tick に 4 行。列関数はコマンド実行中に積むと、
- * スコアを進めたあとに同じ座標へまとめて走る。tick 末で、1列ずつ実行し終えてから次へ進む。
- */
 final class NetherizeRows {
 	private static final int ROWS_PER_TICK = 4;
 	private static final Identifier STORAGE = Identifier.fromNamespaceAndPath("overlimit", "no");

@@ -1,4 +1,3 @@
-# 実行位置 = トライデント着弾点。地形は壊さない。インパクトの爆煙は使わない。
 tag @s add overlimit.ul.tri_boom
 execute on origin run tag @s add overlimit.ul.atk
 playsound minecraft:entity.firework_rocket.blast player @a[distance=..32] ~ ~ ~ 1.15 0.95

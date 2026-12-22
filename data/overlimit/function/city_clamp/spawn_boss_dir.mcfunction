@@ -1,4 +1,3 @@
-# 同じ高さの近い床を先に見る。方位スコアで1方向だけ進む。
 scoreboard players set #cc_sok overlimit.const 0
 execute if score #cc_dir overlimit.const matches 0 positioned ~2 ~ ~ store success score #cc_sok overlimit.const run function overlimit:city_clamp/spawn_boss_column
 execute if score #cc_sok overlimit.const matches 1 run return 1

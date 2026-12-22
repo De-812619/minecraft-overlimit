@@ -1,4 +1,3 @@
-# 対チャンクが載るまで OW の門で待つ。載ったら送る。
 scoreboard players add @s overlimit.portal_wait 1
 execute if score @s overlimit.portal_wait matches 1 run function overlimit:portal/hold_player
 function overlimit:portal/status_bar

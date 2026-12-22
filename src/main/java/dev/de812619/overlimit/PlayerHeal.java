@@ -22,9 +22,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Set;
 
-/**
- * プレイヤー回復の共通ヘルパと、ソウルテイカー／UL 王族の正確な +HP。
- */
 final class PlayerHeal {
 	private static final Identifier SOUL_TAKER =
 		Identifier.fromNamespaceAndPath("overlimit", "soul_taker");
@@ -44,7 +41,6 @@ final class PlayerHeal {
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(PlayerHeal::onDamage);
 	}
 
-	/** {@code setHealth(min(maxHealth, current + amount))}。既に死んでいる場合は何もしない。 */
 	static void heal(ServerPlayer player, float amount) {
 		if (amount <= 0.0f) return;
 		float current = player.getHealth();

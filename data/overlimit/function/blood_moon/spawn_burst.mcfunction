@@ -1,4 +1,3 @@
-# 開始時。まず出してから自然スポーンを止める。
 execute store result score #bm_diff overlimit.const run difficulty
 execute if score #bm_diff overlimit.const matches 0 run return fail
 scoreboard players set #bm_ow_pl overlimit.const 0

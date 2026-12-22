@@ -7,10 +7,6 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 
-/**
- * 重力軽減の落下ダメは JSON の damage_immunity に加え、
- * スカイウォークと同じ ALLOW_DAMAGE でも切る。
- */
 final class LightGravity {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "light_gravity");

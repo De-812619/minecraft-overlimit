@@ -9,10 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.level.Level;
 
-/**
- * 26.3 の天候データはサーバー全体で一つ。ブラッドワールドの雨レベルだけを 0 に戻す。
- * オーバーワールドの雨はそのまま。誰もいないあいだも、このディメンションの雨は溜めない。
- */
 final class BloodWorldWeather {
 	private static final ResourceKey<Level> BLOOD_WORLD = ResourceKey.create(
 		Registries.DIMENSION,

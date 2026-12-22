@@ -1,7 +1,6 @@
 execute unless loaded ~ ~ ~ run return fail
 execute if score #cc_spawned overlimit.const >= #cc_budget overlimit.const run return fail
 execute if score #cc_alive overlimit.const >= #cc_cap overlimit.const run return fail
-# 足元が固体、足元マスと頭上が立てる空気。溶岩・ポータルは不可。
 execute if block ~ ~-1 ~ #minecraft:replaceable run return fail
 execute unless block ~ ~ ~ #minecraft:replaceable run return fail
 execute unless block ~ ~1 ~ #minecraft:replaceable run return fail
@@ -10,10 +9,8 @@ execute if block ~ ~1 ~ minecraft:lava run return fail
 execute if block ~ ~-1 ~ minecraft:lava run return fail
 execute if block ~ ~ ~ minecraft:nether_portal run return fail
 execute if block ~ ~1 ~ minecraft:nether_portal run return fail
-# 最寄プレイヤーと同じマス（水平 1 以内）には出さない
 scoreboard players set #cc_near_lim overlimit.const 1
 execute if function overlimit:city_clamp/near_ok run return fail
-# 最寄プレイヤーから水平 16 超なら出さない
 scoreboard players set #cc_near_lim overlimit.const 16
 execute unless function overlimit:city_clamp/near_ok run return fail
 

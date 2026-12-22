@@ -1,4 +1,3 @@
-# @s = player. 実行位置 = XZ オフセット（Yは高さマップへ）。プレイヤー高さと差が大きければ出さない。
 scoreboard players set #bm_spawned overlimit.const 0
 scoreboard players set #bm_lit overlimit.const 0
 execute positioned over motion_blocking_no_leaves run function overlimit:blood_moon/burst_surface

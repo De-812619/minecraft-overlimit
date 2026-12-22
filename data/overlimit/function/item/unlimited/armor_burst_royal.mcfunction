@@ -1,4 +1,3 @@
-# 聖なる波動：金白の輪と光柱。
 function overlimit:item/unlimited/armor_burst
 particle minecraft:flash{color:[1.0,0.95,0.72,1.0]} ~ ~1 ~ 0 0 0 0 1 force
 particle minecraft:end_rod ~ ~1.05 ~ 2.6 0.04 2.6 0.04 48 force

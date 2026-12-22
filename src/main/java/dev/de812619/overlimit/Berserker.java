@@ -14,10 +14,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * バーサーカー：最大HPに対する欠損割合だけ近接攻撃力が上がる。
- * 欠損1%につき +1%、上限 +50%。吸収ハートは見ない。変化したときだけ付け替える。
- */
 final class Berserker {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "berserker");

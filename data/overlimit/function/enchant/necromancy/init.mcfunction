@@ -1,4 +1,3 @@
-# @s = new necro summon
 tag @s remove overlimit.necro_new
 scoreboard players set @s overlimit.summon.life 200
 scoreboard players operation @s overlimit.necro_owner = @a[tag=overlimit.necro_owner,limit=1] overlimit.necro_owner

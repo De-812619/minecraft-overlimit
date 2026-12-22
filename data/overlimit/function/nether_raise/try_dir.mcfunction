@@ -1,5 +1,3 @@
-# 水平12〜24。方位スコアで1方向だけ、近い距離から進む。
-# 真横は12〜24。斜めは9〜18（八角形距離でおよそ12〜24）。
 scoreboard players set #nr_sok overlimit.const 0
 execute if score #nr_dir overlimit.const matches 0 positioned ~12 ~ ~ store success score #nr_sok overlimit.const run function overlimit:nether_raise/spawn_here
 execute if score #nr_sok overlimit.const matches 1 run return 1

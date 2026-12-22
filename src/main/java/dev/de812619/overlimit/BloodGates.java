@@ -11,9 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * 泣く黒曜石の 2×3。中は本物のネザーポータル。黒曜石の門はここを通さない。
- */
 public final class BloodGates {
 	private static final int[] X_FRAME = {
 		-1, -1, 0, 0, -1, 0, 1, -1, 0, 2, -1, 0,
@@ -51,7 +48,6 @@ public final class BloodGates {
 		return cryingFrame(level, corner, axis) && interiorIsPortal(level, corner, axis);
 	}
 
-	/** バニラのネザー往復とオーバーフロー登録から外す。 */
 	public static boolean blocksNetherTravel(BlockGetter level, BlockPos pos) {
 		if (!level.getBlockState(pos).is(Blocks.NETHER_PORTAL)) {
 			return false;
@@ -96,7 +92,6 @@ public final class BloodGates {
 		}
 	}
 
-	/** プレイヤーだけ既存の転送へ渡す。モブやアイテムはネザーへ送らない。 */
 	public static void travel(ServerLevel level, Entity entity) {
 		if (entity instanceof ServerPlayer) {
 			HotTick.run(level.getServer(), entity, "portal/try_warp");

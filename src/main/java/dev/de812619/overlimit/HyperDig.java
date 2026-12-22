@@ -19,11 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * ハイパーディグ：掘ったマスを中心に 3×3×3。
- * 周囲は通常採掘と同じ破壊演出（粒子と音）を出してから、手持ちの幸運・シルクタッチで落とす。
- * 耐久はプレイヤーが掘った 1 マス分だけ減る。
- */
 final class HyperDig {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "hyper_dig");
@@ -31,7 +26,7 @@ final class HyperDig {
 		Registries.BLOCK,
 		Identifier.fromNamespaceAndPath("overlimit", "hyper_dig_immune")
 	);
-	/** バニラのブロック破壊演出。送信元プレイヤーを渡すとその人には届かない。 */
+
 	private static final int BREAK_PARTICLES = 2001;
 	private static final int BURST_COUNT = 28;
 
@@ -78,7 +73,6 @@ final class HyperDig {
 		}
 	}
 
-	/** 見た目を先に消す。ドロップ生成は全マスの除去が終わってから行う。 */
 	private static PendingDrop removeOne(ServerLevel level, ServerPlayer player, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
 		if (state.isAir() || state.is(BlockTags.REPLACEABLE) || state.is(IMMUNE)) {

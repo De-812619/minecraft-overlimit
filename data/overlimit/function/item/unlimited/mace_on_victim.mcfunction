@@ -1,4 +1,3 @@
-# @s = post_attack の被害者。約4ブロック相当の初速。
 execute on attacker unless entity @s[type=minecraft:player] run return fail
 execute on attacker unless items entity @s weapon.mainhand *[custom_data~{overlimit:{unlimited_mace:true}}] run return fail
 execute unless entity @s[type=#overlimit:can_be_danger] run return fail

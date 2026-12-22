@@ -1,4 +1,3 @@
-# @s = 感電させる相手（できれば命中したMob）。位置は命中点。
 playsound minecraft:entity.lightning_bolt.impact weather @a[distance=..24] ~ ~ ~ 0.85 1.35
 particle minecraft:flash{color:[0.85,0.92,1.0,1.0]} ~ ~1.2 ~ 0 0 0 0 1 force
 particle minecraft:electric_spark ~ ~9 ~ 0.05 4.5 0.05 0.02 50 force

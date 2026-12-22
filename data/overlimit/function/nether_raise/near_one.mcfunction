@@ -1,4 +1,3 @@
-# @s = プレイヤー。#nr_cx/#nr_cz との水平八角形近似が #nr_near_lim 以下なら #nr_near_p=1
 execute store result score #nr_px overlimit.const run data get entity @s Pos[0]
 execute store result score #nr_pz overlimit.const run data get entity @s Pos[2]
 scoreboard players operation #nr_dx overlimit.const = #nr_px overlimit.const

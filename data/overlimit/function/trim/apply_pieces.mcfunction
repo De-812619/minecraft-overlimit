@@ -33,5 +33,3 @@ execute if score @s overlimit.trim.amethyst matches 1.. run function overlimit:t
 execute if score @s overlimit.trim.quartz matches 1.. store result storage overlimit:trim tmp.amount double 0.02 run scoreboard players get @s overlimit.trim.quartz
 execute if score @s overlimit.trim.quartz matches 1.. run data merge storage overlimit:trim {tmp:{id:"overlimit:trim.quartz.aspeed",attr:"minecraft:attack_speed",op:"add_multiplied_base"}}
 execute if score @s overlimit.trim.quartz matches 1.. run function overlimit:trim/mod_add with storage overlimit:trim tmp
-
-# 樹脂静止防御は Java TrimResin（水平速度ベース）

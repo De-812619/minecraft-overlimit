@@ -1,5 +1,3 @@
-# @s = player, at player. 12/16 の地表（プレイヤー高さ±4）へ1回試す。
-# 個体数は OW/BW の所属タグで数える（if dimension は実行次元を見る）。
 scoreboard players set #bm_alive overlimit.const 0
 scoreboard players set #bm_near overlimit.const 0
 overlimit bm_count

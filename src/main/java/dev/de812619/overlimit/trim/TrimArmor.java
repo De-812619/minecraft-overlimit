@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.trim;
 
+
+import dev.de812619.overlimit.combat.HotTick;
+import dev.de812619.overlimit.combat.Scores;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -26,7 +29,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-final class TrimArmor {
+public final class TrimArmor {
 	private static final String[] MATERIALS = {
 		"iron", "gold", "diamond", "netherite", "copper", "redstone",
 		"lapis", "emerald", "amethyst", "quartz", "resin"
@@ -45,7 +48,7 @@ final class TrimArmor {
 	private TrimArmor() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(TrimArmor::onEndTick);
 		ServerEntityEvents.ENTITY_LOAD.register(TrimArmor::onLoad);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {

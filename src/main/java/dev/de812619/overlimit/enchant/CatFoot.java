@@ -1,5 +1,7 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.enchant;
 
+
+import dev.de812619.overlimit.combat.HotTick;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -14,7 +16,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
-final class CatFoot {
+public final class CatFoot {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "cat_foot");
 	private static final Identifier MODIFIER_ID =
@@ -28,7 +30,7 @@ final class CatFoot {
 	private CatFoot() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(CatFoot::onTick);
 	}
 

@@ -1,7 +1,10 @@
 package dev.de812619.overlimit.mixin;
 
-import dev.de812619.overlimit.GoldenGolem;
-import dev.de812619.overlimit.GoldenGolemRenderState;
+
+import dev.de812619.overlimit.entity.GoldenGolem;
+import dev.de812619.overlimit.entity.GoldenGolemRenderState;
+import dev.de812619.overlimit.entity.GoldenGolem;
+import dev.de812619.overlimit.entity.GoldenGolemRenderState;
 import net.minecraft.client.renderer.entity.IronGolemRenderer;
 import net.minecraft.client.renderer.entity.state.IronGolemRenderState;
 import net.minecraft.resources.Identifier;

@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.enchant;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.resources.Identifier;
@@ -7,14 +7,14 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 
-final class LightGravity {
+public final class LightGravity {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "light_gravity");
 
 	private LightGravity() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(LightGravity::onDamage);
 	}
 

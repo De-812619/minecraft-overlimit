@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.entity;
 
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -7,7 +7,7 @@ import dev.de812619.overlimit.mixin.IronGolemFlagsAccessor;
 
 public final class GoldenGolem {
 	public static final String TAG = "overlimit.golden_golem";
-	static final byte FLAG = 0x2;
+	public static final byte FLAG = 0x2;
 
 	private GoldenGolem() {
 	}

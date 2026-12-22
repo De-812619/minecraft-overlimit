@@ -1,15 +1,19 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.command;
 
+
+import dev.de812619.overlimit.event.EventMobs;
+import dev.de812619.overlimit.event.NrTrace;
+import dev.de812619.overlimit.event.SpawnLights;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
-final class OverlimitCommands {
+public final class OverlimitCommands {
 	private OverlimitCommands() {
 	}
 
-	static void register() {
+	public static void register() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
 			Commands.literal("overlimit")
 				.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))

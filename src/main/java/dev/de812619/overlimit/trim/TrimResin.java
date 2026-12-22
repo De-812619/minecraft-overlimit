@@ -1,5 +1,7 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.trim;
 
+
+import dev.de812619.overlimit.combat.Scores;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -28,7 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-final class TrimResin {
+public final class TrimResin {
 	private static final String SET_TAG = "overlimit.trim.set.resin";
 	private static final String LOOK_STOP_TAG = "overlimit.trim.look_stop";
 	private static final String SUMMON_TAG = "overlimit.summon";
@@ -50,7 +52,7 @@ final class TrimResin {
 	private TrimResin() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(TrimResin::onEndTick);
 	}
 

@@ -1,5 +1,7 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.trim;
 
+
+import dev.de812619.overlimit.combat.Scores;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-final class TrimGold {
+public final class TrimGold {
 	private static final String SET_TAG = "overlimit.trim.set.gold";
 	private static final String ANGER_SCORE = "overlimit.trim.anger";
 	private static final double PACIFY_RANGE = 16.0;
@@ -22,7 +24,7 @@ final class TrimGold {
 	private TrimGold() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(TrimGold::onEndTick);
 	}
 

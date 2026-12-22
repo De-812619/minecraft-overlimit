@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.event;
 
+
+import dev.de812619.overlimit.OverlimitMod;
+import dev.de812619.overlimit.combat.Scores;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.functions.CommandFunction;
 import net.minecraft.core.BlockPos;
@@ -9,14 +12,14 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 
-final class NetherizeRows {
+public final class NetherizeRows {
 	private static final int ROWS_PER_TICK = 4;
 	private static final Identifier STORAGE = Identifier.fromNamespaceAndPath("overlimit", "no");
 
 	private NetherizeRows() {
 	}
 
-	static void onEndTick(MinecraftServer server) {
+	public static void onEndTick(MinecraftServer server) {
 		if (Scores.get(server, "#no_nethering") != 1) {
 			return;
 		}

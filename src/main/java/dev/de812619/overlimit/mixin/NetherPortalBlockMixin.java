@@ -1,6 +1,8 @@
 package dev.de812619.overlimit.mixin;
 
-import dev.de812619.overlimit.BloodGates;
+
+import dev.de812619.overlimit.event.BloodGates;
+import dev.de812619.overlimit.event.BloodGates;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;

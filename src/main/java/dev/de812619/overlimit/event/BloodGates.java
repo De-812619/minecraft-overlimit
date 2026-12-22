@@ -1,5 +1,7 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.event;
 
+
+import dev.de812619.overlimit.combat.HotTick;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

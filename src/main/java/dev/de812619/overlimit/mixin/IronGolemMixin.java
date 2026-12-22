@@ -1,6 +1,8 @@
 package dev.de812619.overlimit.mixin;
 
-import dev.de812619.overlimit.GoldenGolem;
+
+import dev.de812619.overlimit.entity.GoldenGolem;
+import dev.de812619.overlimit.entity.GoldenGolem;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

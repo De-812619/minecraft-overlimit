@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.enchant;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayList;
 import java.util.List;
 
-final class HyperDig {
+public final class HyperDig {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "hyper_dig");
 	private static final TagKey<Block> IMMUNE = TagKey.create(
@@ -35,7 +35,7 @@ final class HyperDig {
 	private HyperDig() {
 	}
 
-	static void register() {
+	public static void register() {
 		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
 			if (breaking) return;
 			if (!(world instanceof ServerLevel level)) return;

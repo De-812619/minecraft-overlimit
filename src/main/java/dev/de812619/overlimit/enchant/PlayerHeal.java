@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.enchant;
 
+
+import dev.de812619.overlimit.OverlimitMod;
+import dev.de812619.overlimit.combat.Scores;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.functions.CommandFunction;
@@ -22,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Set;
 
-final class PlayerHeal {
+public final class PlayerHeal {
 	private static final Identifier SOUL_TAKER =
 		Identifier.fromNamespaceAndPath("overlimit", "soul_taker");
 	private static final Identifier BURST_ROYAL =
@@ -36,12 +39,12 @@ final class PlayerHeal {
 	private PlayerHeal() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerLivingEntityEvents.AFTER_DEATH.register(PlayerHeal::onDeath);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(PlayerHeal::onDamage);
 	}
 
-	static void heal(ServerPlayer player, float amount) {
+	public static void heal(ServerPlayer player, float amount) {
 		if (amount <= 0.0f) return;
 		float current = player.getHealth();
 		if (current <= 0.0f) return;

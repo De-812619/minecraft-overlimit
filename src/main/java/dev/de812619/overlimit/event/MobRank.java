@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.event;
 
+
+import dev.de812619.overlimit.combat.HotTick;
+import dev.de812619.overlimit.combat.Scores;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -14,7 +17,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-final class MobRank {
+public final class MobRank {
 	private static final ResourceKey<Level> BLOOD_WORLD = ResourceKey.create(
 		Registries.DIMENSION,
 		Identifier.fromNamespaceAndPath("overlimit", "blood_world")
@@ -30,11 +33,11 @@ final class MobRank {
 	private MobRank() {
 	}
 
-	static void clear() {
+	public static void clear() {
 		PENDING.clear();
 	}
 
-	static void onLoad(Entity entity, ServerLevel world) {
+	public static void onLoad(Entity entity, ServerLevel world) {
 		if (!entity.getType().builtInRegistryHolder().is(CAN_BE_DANGER)) {
 			return;
 		}
@@ -44,11 +47,11 @@ final class MobRank {
 		PENDING.add(entity);
 	}
 
-	static void onUnload(Entity entity, ServerLevel world) {
+	public static void onUnload(Entity entity, ServerLevel world) {
 		PENDING.remove(entity);
 	}
 
-	static void onEndTick(MinecraftServer server) {
+	public static void onEndTick(MinecraftServer server) {
 		if (PENDING.isEmpty()) {
 			return;
 		}

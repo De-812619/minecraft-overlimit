@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.event;
 
+
+import dev.de812619.overlimit.combat.HotTick;
+import dev.de812619.overlimit.combat.Scores;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
@@ -16,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.Set;
 
-final class EventMobs {
+public final class EventMobs {
 	private static final String BLOOD = "overlimit.blood_moon";
 	private static final String OW = "overlimit.bm_ow";
 	private static final String BW = "overlimit.bm_bw";
@@ -25,75 +28,75 @@ final class EventMobs {
 	private EventMobs() {
 	}
 
-	static int owCredit(CommandContext<CommandSourceStack> ctx) {
+	public static int owCredit(CommandContext<CommandSourceStack> ctx) {
 		return credit(ctx, OW, "blood_moon/credit_if_dead");
 	}
 
-	static int bwCredit(CommandContext<CommandSourceStack> ctx) {
+	public static int bwCredit(CommandContext<CommandSourceStack> ctx) {
 		return credit(ctx, BW, "blood_world/credit_if_dead");
 	}
 
-	static int owRanks(CommandContext<CommandSourceStack> ctx) {
+	public static int owRanks(CommandContext<CommandSourceStack> ctx) {
 		return ranks(OW);
 	}
 
-	static int bwRanks(CommandContext<CommandSourceStack> ctx) {
+	public static int bwRanks(CommandContext<CommandSourceStack> ctx) {
 		return ranks(BW);
 	}
 
-	static int owCull(CommandContext<CommandSourceStack> ctx) {
+	public static int owCull(CommandContext<CommandSourceStack> ctx) {
 		return cullNear(ctx, OW, BW);
 	}
 
-	static int bwCull(CommandContext<CommandSourceStack> ctx) {
+	public static int bwCull(CommandContext<CommandSourceStack> ctx) {
 		return cullNear(ctx, BW, OW);
 	}
 
-	static int noAnger(CommandContext<CommandSourceStack> ctx) {
+	public static int noAnger(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.no_wave", "overlimit.no_ghast", "nether_overflow/anger");
 	}
 
-	static int noGlow(CommandContext<CommandSourceStack> ctx) {
+	public static int noGlow(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.no_wave", "overlimit.no_ghast", "nether_overflow/glow");
 	}
 
-	static int noUnglow(CommandContext<CommandSourceStack> ctx) {
+	public static int noUnglow(CommandContext<CommandSourceStack> ctx) {
 		return unglow(ctx, "overlimit.no_ghast");
 	}
 
-	static int noCull(CommandContext<CommandSourceStack> ctx) {
+	public static int noCull(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.no_wave", null, "nether_overflow/cull_one");
 	}
 
-	static int nrAnger(CommandContext<CommandSourceStack> ctx) {
+	public static int nrAnger(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.nr_wave", "overlimit.nr_ghast", "nether_raise/anger");
 	}
 
-	static int nrGlow(CommandContext<CommandSourceStack> ctx) {
+	public static int nrGlow(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.nr_wave", "overlimit.nr_ghast", "nether_raise/glow");
 	}
 
-	static int nrUnglow(CommandContext<CommandSourceStack> ctx) {
+	public static int nrUnglow(CommandContext<CommandSourceStack> ctx) {
 		return unglow(ctx, "overlimit.nr_ghast");
 	}
 
-	static int nrCull(CommandContext<CommandSourceStack> ctx) {
+	public static int nrCull(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.nr_wave", null, "nether_raise/cull_one");
 	}
 
-	static int ccAnger(CommandContext<CommandSourceStack> ctx) {
+	public static int ccAnger(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.cc_wave", null, "city_clamp/anger");
 	}
 
-	static int ccGlow(CommandContext<CommandSourceStack> ctx) {
+	public static int ccGlow(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.cc_wave", null, "city_clamp/glow");
 	}
 
-	static int ccCull(CommandContext<CommandSourceStack> ctx) {
+	public static int ccCull(CommandContext<CommandSourceStack> ctx) {
 		return runTagged(ctx, "overlimit.cc_wave", null, "city_clamp/cull_one");
 	}
 
-	static int noAlive(CommandContext<CommandSourceStack> ctx) {
+	public static int noAlive(CommandContext<CommandSourceStack> ctx) {
 		MinecraftServer server = ctx.getSource().getServer();
 		int alive = 0;
 		int ghast = 0;
@@ -112,7 +115,7 @@ final class EventMobs {
 
 	private static final double NR_KEEP_SQ = 32.0D * 32.0D;
 
-	static int nrAlive(CommandContext<CommandSourceStack> ctx) {
+	public static int nrAlive(CommandContext<CommandSourceStack> ctx) {
 		MinecraftServer server = ctx.getSource().getServer();
 		int alive = 0;
 		int ghast = 0;
@@ -139,7 +142,7 @@ final class EventMobs {
 		return false;
 	}
 
-	static int ccAlive(CommandContext<CommandSourceStack> ctx) {
+	public static int ccAlive(CommandContext<CommandSourceStack> ctx) {
 		MinecraftServer server = ctx.getSource().getServer();
 		int alive = 0;
 		int ghast = 0;
@@ -156,7 +159,7 @@ final class EventMobs {
 		return 1;
 	}
 
-	static int count(CommandContext<CommandSourceStack> ctx) {
+	public static int count(CommandContext<CommandSourceStack> ctx) {
 		CommandSourceStack source = ctx.getSource();
 		MinecraftServer server = source.getServer();
 		Entity player = source.getEntity();
@@ -234,7 +237,7 @@ final class EventMobs {
 		return 1;
 	}
 
-	static boolean withinKeep(Entity mob) {
+	public static boolean withinKeep(Entity mob) {
 		if (!(mob.level() instanceof ServerLevel level)) {
 			return false;
 		}

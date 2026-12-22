@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.enchant;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -26,7 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-final class SkyWalk {
+public final class SkyWalk {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "sky_walk");
 
@@ -47,7 +47,7 @@ final class SkyWalk {
 	private SkyWalk() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(SkyWalk::onTick);
 
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(SkyWalk::onDamage);
@@ -61,7 +61,7 @@ final class SkyWalk {
 		return !hasSkyWalk(player.getItemBySlot(EquipmentSlot.FEET));
 	}
 
-	static void clearPlayer(UUID id) {
+	public static void clearPlayer(UUID id) {
 		prevOnGround.remove(id);
 		prevJumping.remove(id);
 		airUsed.remove(id);
@@ -144,11 +144,11 @@ final class SkyWalk {
 		}
 	}
 
-	static boolean hasSkyWalk(ItemStack stack) {
+	public static boolean hasSkyWalk(ItemStack stack) {
 		return hasEnchant(stack, ENCHANT_ID);
 	}
 
-	static boolean hasEnchant(ItemStack stack, Identifier id) {
+	public static boolean hasEnchant(ItemStack stack, Identifier id) {
 		if (stack.isEmpty()) return false;
 		ItemEnchantments enchants = stack.get(DataComponents.ENCHANTMENTS);
 		if (enchants == null || enchants.isEmpty()) return false;

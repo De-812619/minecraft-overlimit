@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.event;
 
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -10,7 +10,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class SpawnLights {
+public final class SpawnLights {
 	private static final TagKey<Block> SPAWN_LIGHTS = TagKey.create(
 		Registries.BLOCK,
 		Identifier.fromNamespaceAndPath("overlimit", "spawn_lights")
@@ -154,7 +154,7 @@ final class SpawnLights {
 	private SpawnLights() {
 	}
 
-	static int scan(CommandContext<CommandSourceStack> ctx) {
+	public static int scan(CommandContext<CommandSourceStack> ctx) {
 		CommandSourceStack source = ctx.getSource();
 		ServerLevel level = source.getLevel();
 		BlockPos origin = BlockPos.containing(source.getPosition());

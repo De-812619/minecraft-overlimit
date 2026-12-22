@@ -1,5 +1,7 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.enchant;
 
+
+import dev.de812619.overlimit.combat.HotTick;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -8,14 +10,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 
-final class AstralFlow {
+public final class AstralFlow {
 	private static final Identifier ENCHANT_ID =
 		Identifier.fromNamespaceAndPath("overlimit", "astral_flow");
 
 	private AstralFlow() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(AstralFlow::onDamage);
 	}
 

@@ -1,5 +1,8 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.event;
 
+
+import dev.de812619.overlimit.OverlimitMod;
+import dev.de812619.overlimit.combat.Scores;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -7,11 +10,11 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
-final class NrTrace {
+public final class NrTrace {
 	private NrTrace() {
 	}
 
-	static int trace(CommandContext<CommandSourceStack> ctx) {
+	public static int trace(CommandContext<CommandSourceStack> ctx) {
 		MinecraftServer server = ctx.getSource().getServer();
 		int xfer = take(server, "#nr_dbg_xfer");
 		int pause = take(server, "#nr_dbg_pause");
@@ -46,15 +49,15 @@ final class NrTrace {
 		return 1;
 	}
 
-	static int marked(CommandContext<CommandSourceStack> ctx) {
+	public static int marked(CommandContext<CommandSourceStack> ctx) {
 		return logEntity(ctx, "NR spawn");
 	}
 
-	static int foreign(CommandContext<CommandSourceStack> ctx) {
+	public static int foreign(CommandContext<CommandSourceStack> ctx) {
 		return logEntity(ctx, "NR drop");
 	}
 
-	static int far(CommandContext<CommandSourceStack> ctx) {
+	public static int far(CommandContext<CommandSourceStack> ctx) {
 		return logEntity(ctx, "NR far");
 	}
 

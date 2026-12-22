@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.combat;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.resources.ResourceKey;
@@ -9,11 +9,11 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
-final class Attrition {
+public final class Attrition {
 	private Attrition() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(Attrition::onDamage);
 	}
 

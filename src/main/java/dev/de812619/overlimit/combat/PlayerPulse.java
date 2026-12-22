@@ -1,4 +1,4 @@
-package dev.de812619.overlimit;
+package dev.de812619.overlimit.combat;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -12,11 +12,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
 
-final class PlayerPulse {
+public final class PlayerPulse {
 	private PlayerPulse() {
 	}
 
-	static void register() {
+	public static void register() {
 		ServerTickEvents.START_SERVER_TICK.register(PlayerPulse::onTick);
 	}
 

@@ -1,0 +1,147 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_pickaxe",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:vanishing_curse": 1,
+                "minecraft:unbreaking": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:efficiency": {
+                  "type": "minecraft:uniform",
+                  "min": 6,
+                  "max": 10
+                },
+                "minecraft:fortune": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 5
+                },
+                "overlimit:smelting": 1,
+                "overlimit:hyper_dig": 1
+              },
+              "add": false
+            },
+            {
+              "type": "minecraft:filtered",
+              "item_filter": {
+                "predicates": {
+                  "minecraft:enchantments": [
+                    {
+                      "enchantments": "overlimit:hyper_dig",
+                      "levels": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              },
+              "on_pass": {
+                "type": "minecraft:sequence",
+                "functions": [
+                  {
+                    "type": "minecraft:set_enchantments",
+                    "enchantments": {
+                      "overlimit:smelting": 0
+                    },
+                    "add": false,
+                    "condition": {
+                      "type": "minecraft:random_chance",
+                      "chance": 0.5
+                    }
+                  },
+                  {
+                    "type": "minecraft:filtered",
+                    "item_filter": {
+                      "predicates": {
+                        "minecraft:enchantments": [
+                          {
+                            "enchantments": "overlimit:smelting",
+                            "levels": {
+                              "min": 1
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "on_pass": {
+                      "type": "minecraft:set_enchantments",
+                      "enchantments": {
+                        "overlimit:hyper_dig": 0
+                      },
+                      "add": false
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:filtered",
+              "item_filter": {
+                "predicates": {
+                  "minecraft:enchantments": [
+                    {
+                      "enchantments": "overlimit:hyper_dig",
+                      "levels": {
+                        "min": 1
+                      }
+                    }
+                  ]
+                }
+              },
+              "on_pass": {
+                "type": "minecraft:sequence",
+                "functions": [
+                  {
+                    "type": "minecraft:set_enchantments",
+                    "enchantments": {
+                      "minecraft:efficiency": 0
+                    },
+                    "add": false,
+                    "condition": {
+                      "type": "minecraft:random_chance",
+                      "chance": 0.5
+                    }
+                  },
+                  {
+                    "type": "minecraft:filtered",
+                    "item_filter": {
+                      "predicates": {
+                        "minecraft:enchantments": [
+                          {
+                            "enchantments": "minecraft:efficiency",
+                            "levels": {
+                              "min": 1
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "on_pass": {
+                      "type": "minecraft:set_enchantments",
+                      "enchantments": {
+                        "overlimit:hyper_dig": 0
+                      },
+                      "add": false
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

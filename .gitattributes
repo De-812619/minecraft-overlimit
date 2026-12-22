@@ -1,0 +1,16 @@
+# 改行コードの統一（gradlew 等のシェルスクリプトで CRLF 混入を防ぐ）
+* text=auto
+
+gradlew text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.json text eol=lf
+*.mcmeta text eol=lf
+*.mcfunction text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+gradlew.bat text eol=crlf
+*.bat text eol=crlf

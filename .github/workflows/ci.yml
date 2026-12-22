@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, "feature/**"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate JSON & Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate JSON and mcmeta syntax
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          roots = [Path("data"), Path("resourcepack"), Path("dnt_pack"), Path("src/main/resources")]
+          files = [Path("pack.mcmeta")]
+          for root in roots:
+              if root.exists():
+                  files.extend(root.rglob("*.json"))
+                  files.extend(root.rglob("*.mcmeta"))
+
+          errors = []
+          for path in sorted(set(files)):
+              try:
+                  json.loads(path.read_text(encoding="utf-8"))
+              except Exception as e:
+                  errors.append(f"{path}: {e}")
+
+          print(f"Checked {len(set(files))} JSON/mcmeta files.")
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}")
+              raise SystemExit(1)
+          EOF
+
+      - name: Compile-check Python scripts
+        run: python3 -m py_compile scripts/*.py
+
+      - name: Test resourcepack packaging
+        run: python3 scripts/pack_release.py --resourcepack
+
+  build:
+    name: Build Fabric Mod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew build
+
+      - name: Run Fabric GameTests
+        run: ./gradlew runGametest
+
+      - name: Run headless server smoke test
+        run: python3 scripts/smoke_test_server.py --timeout 300
+
+      - name: Upload Mod JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: overlimit-mod-jar
+          path: build/libs/overlimit-*.jar
+          if-no-files-found: error

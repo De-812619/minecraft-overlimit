@@ -13,7 +13,7 @@ scoreboard players set #nr_ghast_cd overlimit.const 0
 scoreboard players set #nr_spawn_t overlimit.const 0
 scoreboard players set #nr_dwell overlimit.const 0
 scoreboard players set #nr_gather_t overlimit.const 0
-execute store result score #nr_pc_prev overlimit.const if entity @a[predicate=overlimit:in_nether,gamemode=!spectator]
+execute store result score #nr_pc_prev overlimit.const if entity @a[tag=overlimit.in_nether,gamemode=!spectator]
 scoreboard players operation #nr_budget overlimit.const = #nr_budget1 overlimit.const
 scoreboard players operation #nr_int overlimit.const = #nr_int1 overlimit.const
 
@@ -28,11 +28,11 @@ execute store result bossbar overlimit:nether_raise max run scoreboard players g
 bossbar set overlimit:nether_raise visible true
 function overlimit:nether_raise/bossbar_name
 function overlimit:nether_raise/bossbar_value
-bossbar set overlimit:nether_raise players @a[predicate=overlimit:in_nether]
+bossbar set overlimit:nether_raise players @a[tag=overlimit.in_nether]
 
-title @a[predicate=overlimit:in_nether] times 10 70 20
-title @a[predicate=overlimit:in_nether] title {"translate": "overlimit.event.nether_raise","color":"gold","bold":true}
-execute as @a[predicate=overlimit:in_nether] at @s run playsound minecraft:entity.wither.spawn player @s ~ ~ ~ 0.45 0.55
-execute if score #nr_kind_id overlimit.const matches 1 run tellraw @a[predicate=overlimit:in_nether] {"translate":"overlimit.msg.nr.start_fortress","color":"gold","with":[{"nbt":"target.x","storage":"overlimit:nr","color":"yellow"},{"nbt":"target.y","storage":"overlimit:nr","color":"yellow"},{"nbt":"target.z","storage":"overlimit:nr","color":"yellow"},{"score":{"name":"#heat","objective":"overlimit.const"}}]}
-execute if score #nr_kind_id overlimit.const matches 2 run tellraw @a[predicate=overlimit:in_nether] {"translate":"overlimit.msg.nr.start_bastion","color":"gold","with":[{"nbt":"target.x","storage":"overlimit:nr","color":"yellow"},{"nbt":"target.y","storage":"overlimit:nr","color":"yellow"},{"nbt":"target.z","storage":"overlimit:nr","color":"yellow"},{"score":{"name":"#heat","objective":"overlimit.const"}}]}
+title @a[tag=overlimit.in_nether] times 10 70 20
+title @a[tag=overlimit.in_nether] title {"translate": "overlimit.event.nether_raise","color":"gold","bold":true}
+execute as @a[tag=overlimit.in_nether] at @s run playsound minecraft:entity.wither.spawn player @s ~ ~ ~ 0.45 0.55
+execute if score #nr_kind_id overlimit.const matches 1 run tellraw @a[tag=overlimit.in_nether] {"translate":"overlimit.msg.nr.start_fortress","color":"gold","with":[{"nbt":"target.x","storage":"overlimit:nr","color":"yellow"},{"nbt":"target.y","storage":"overlimit:nr","color":"yellow"},{"nbt":"target.z","storage":"overlimit:nr","color":"yellow"},{"score":{"name":"#heat","objective":"overlimit.const"}}]}
+execute if score #nr_kind_id overlimit.const matches 2 run tellraw @a[tag=overlimit.in_nether] {"translate":"overlimit.msg.nr.start_bastion","color":"gold","with":[{"nbt":"target.x","storage":"overlimit:nr","color":"yellow"},{"nbt":"target.y","storage":"overlimit:nr","color":"yellow"},{"nbt":"target.z","storage":"overlimit:nr","color":"yellow"},{"score":{"name":"#heat","objective":"overlimit.const"}}]}
 function overlimit:nether_raise/begin_combat

@@ -204944,7 +204944,7 @@
             ],
             "humidity": [
               -1.0,
-              1.0
+              0.69
             ],
             "continentalness": [
               0.8,
@@ -205004,7 +205004,7 @@
             ],
             "humidity": [
               -1.0,
-              1.0
+              0.69
             ],
             "continentalness": [
               -0.19,

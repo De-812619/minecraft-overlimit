@@ -475,11 +475,12 @@ class OverworldBiomeBuilder:
         self.add_mid(span(0.93333334, 1.0))
 
     def add_caves(self) -> None:
-        self.add_underground(self.FULL, self.FULL, span(0.8, 1.0), self.FULL, self.FULL, B["dripstone_caves"])
+        # 26.4 では multi_noise のパラメータ重複チェックが厳格なため、地下バイオーム同士が交差しないよう分離する
+        self.add_underground(self.FULL, span(-1.0, 0.69), span(0.8, 1.0), self.FULL, self.FULL, B["dripstone_caves"])
         self.add_underground(self.FULL, span(0.7, 1.0), self.FULL, self.FULL, self.FULL, B["lush_caves"])
         self.add_underground(
             self.FULL,
-            self.FULL,
+            span(-1.0, 0.69),
             span(self.coast, self.inland),
             span(self.erosions[5], self.erosions[6]),
             span(-1.1, -0.85),

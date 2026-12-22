@@ -1,8 +1,8 @@
 package dev.de812619.overlimit;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
 final class OverlimitCommands {
@@ -12,8 +12,12 @@ final class OverlimitCommands {
 	static void register() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
 			Commands.literal("overlimit")
-				.requires(OverlimitCommands::canRun)
+				.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 				.then(Commands.literal("near_light").executes(SpawnLights::scan))
+				.then(Commands.literal("nr_trace").executes(NrTrace::trace))
+				.then(Commands.literal("nr_marked").executes(NrTrace::marked))
+				.then(Commands.literal("nr_foreign").executes(NrTrace::foreign))
+				.then(Commands.literal("nr_far").executes(NrTrace::far))
 				.then(Commands.literal("bm_count").executes(EventMobs::count))
 				.then(Commands.literal("event_mobs")
 					.then(Commands.literal("ow_credit").executes(EventMobs::owCredit))
@@ -38,9 +42,4 @@ final class OverlimitCommands {
 					.then(Commands.literal("cc_alive").executes(EventMobs::ccAlive)))
 		));
 	}
-
-	private static boolean canRun(CommandSourceStack source) {
-		return source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
-	}
-
 }

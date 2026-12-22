@@ -1,3 +1,7 @@
+# 追跡は1秒に1行。一時停止で下の処理が抜けても残す。
+scoreboard players add #nr_dbg_t overlimit.const 1
+execute if score #nr_dbg_t overlimit.const matches 20.. run function overlimit:nether_raise/dbg_flush
+
 execute store result score #nr_diff overlimit.const run difficulty
 execute if score #nr_diff overlimit.const matches 0 run return run function overlimit:nether_raise/end_cancel
 
@@ -7,22 +11,22 @@ execute in minecraft:the_nether as @e[type=minecraft:armor_stand,tag=overlimit.n
 execute if score #nr_wpc overlimit.const matches 0 run function overlimit:nether_raise/spawn_waypoint with storage overlimit:nr target
 execute if score #nr_wpc overlimit.const matches 2.. run function overlimit:nether_raise/spawn_waypoint with storage overlimit:nr target
 
-execute unless entity @a[predicate=overlimit:in_nether,gamemode=!spectator] run return run function overlimit:nether_raise/pause
+execute unless entity @a[tag=overlimit.in_nether,gamemode=!spectator] run return run function overlimit:nether_raise/pause
 execute if score #nr_combat overlimit.const matches 1 as @a[tag=overlimit.nr_core] unless predicate overlimit:in_nether run function overlimit:nether_raise/transfer_core
-execute if score #nr_combat overlimit.const matches 1 unless entity @a[tag=overlimit.nr_core,predicate=overlimit:in_nether,gamemode=!spectator] run function overlimit:nether_raise/transfer_core
-execute if score #nr_combat overlimit.const matches 1 unless entity @a[tag=overlimit.nr_core,predicate=overlimit:in_nether,gamemode=!spectator] run return run function overlimit:nether_raise/pause
+execute if score #nr_combat overlimit.const matches 1 unless entity @a[tag=overlimit.nr_core,tag=overlimit.in_nether,gamemode=!spectator] run function overlimit:nether_raise/transfer_core
+execute if score #nr_combat overlimit.const matches 1 unless entity @a[tag=overlimit.nr_core,tag=overlimit.in_nether,gamemode=!spectator] run return run function overlimit:nether_raise/pause
 
 execute if score #nr_paused overlimit.const matches 1 run function overlimit:nether_raise/resume
 execute in minecraft:the_nether as @e[type=minecraft:armor_stand,tag=overlimit.nr_waypoint] run function overlimit:nether_raise/ensure_waypoint
 
 # 人数が増えた＝誰かが戻った／入ったのでロケーターを付け直す（他者が残っている場合の復帰も含む）
-execute store result score #nr_pc overlimit.const if entity @a[predicate=overlimit:in_nether,gamemode=!spectator]
+execute store result score #nr_pc overlimit.const if entity @a[tag=overlimit.in_nether,gamemode=!spectator]
 execute if score #nr_pc overlimit.const > #nr_pc_prev overlimit.const run function overlimit:nether_raise/refresh_waypoint
 scoreboard players operation #nr_pc_prev overlimit.const = #nr_pc overlimit.const
 
 execute if score #nr_combat overlimit.const matches 1 as @a[tag=overlimit.nr_core,scores={overlimit.nr_deaths=1..}] run return run function overlimit:nether_raise/end_fail
 
-bossbar set overlimit:nether_raise players @a[predicate=overlimit:in_nether]
+bossbar set overlimit:nether_raise players @a[tag=overlimit.in_nether]
 function overlimit:nether_raise/bossbar_value
 function overlimit:nether_raise/bossbar_name
 

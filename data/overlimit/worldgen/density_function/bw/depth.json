@@ -2,12 +2,11 @@
   "type": "minecraft:add",
   "left": {
     "type": "minecraft:gradient",
-    "from_value": 1.5,
-    "to_value": -1.5,
     "axis": "y",
-    "tiling": "clamp_to_edge",
     "from_coordinate": -64,
-    "to_coordinate": 320
+    "from_value": 1.5,
+    "to_coordinate": 320,
+    "to_value": -1.5
   },
   "right": "overlimit:bw/offset"
 }

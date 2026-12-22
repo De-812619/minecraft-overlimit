@@ -8,6 +8,10 @@ scoreboard players set #bm_light_n overlimit.const 0
 
 tag @a remove overlimit.in_bw
 execute as @a at @s if dimension overlimit:blood_world run tag @s add overlimit.in_bw
+tag @a remove overlimit.in_nether
+execute as @a at @s if dimension minecraft:the_nether run tag @s add overlimit.in_nether
+tag @a remove overlimit.in_end
+execute as @a at @s if dimension minecraft:the_end run tag @s add overlimit.in_end
 function overlimit:portal/tick
 
 # 戦闘圏 25 マス・プレイヤーあたり 8 体の強化スキャンは PlayerPulse
@@ -21,6 +25,7 @@ execute unless entity @a[tag=overlimit.in_bw] if score #bw_active overlimit.cons
 execute unless entity @a[tag=overlimit.in_bw] if score #bw_clock overlimit.const matches 1 run function overlimit:blood_world/clock_pause
 
 team join overlimit @a[team=!overlimit]
+function overlimit:title/tick
 
 # クールダウン・ネクロマンシー待ち・UNLIMITED 使用・金床上限は PlayerPulse
 # スカイウォーク・猫足・千里眼は Java（SkyWalk / CatFoot / Clairvoyance）

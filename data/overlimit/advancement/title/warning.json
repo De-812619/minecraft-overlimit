@@ -1,0 +1,142 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_helmet"
+    },
+    "title": {
+      "translate": "overlimit.title.rank.warning"
+    },
+    "description": {
+      "translate": "overlimit.title.desc.warning"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "overlimit:title/root",
+  "criteria": {
+    "500": {
+      "trigger": "minecraft:impossible"
+    },
+    "1000": {
+      "trigger": "minecraft:impossible"
+    },
+    "1500": {
+      "trigger": "minecraft:impossible"
+    },
+    "2000": {
+      "trigger": "minecraft:impossible"
+    },
+    "2500": {
+      "trigger": "minecraft:impossible"
+    },
+    "3000": {
+      "trigger": "minecraft:impossible"
+    },
+    "3500": {
+      "trigger": "minecraft:impossible"
+    },
+    "4000": {
+      "trigger": "minecraft:impossible"
+    },
+    "4500": {
+      "trigger": "minecraft:impossible"
+    },
+    "5000": {
+      "trigger": "minecraft:impossible"
+    },
+    "5500": {
+      "trigger": "minecraft:impossible"
+    },
+    "6000": {
+      "trigger": "minecraft:impossible"
+    },
+    "6500": {
+      "trigger": "minecraft:impossible"
+    },
+    "7000": {
+      "trigger": "minecraft:impossible"
+    },
+    "7500": {
+      "trigger": "minecraft:impossible"
+    },
+    "8000": {
+      "trigger": "minecraft:impossible"
+    },
+    "8500": {
+      "trigger": "minecraft:impossible"
+    },
+    "9000": {
+      "trigger": "minecraft:impossible"
+    },
+    "9500": {
+      "trigger": "minecraft:impossible"
+    },
+    "10000": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "500"
+    ],
+    [
+      "1000"
+    ],
+    [
+      "1500"
+    ],
+    [
+      "2000"
+    ],
+    [
+      "2500"
+    ],
+    [
+      "3000"
+    ],
+    [
+      "3500"
+    ],
+    [
+      "4000"
+    ],
+    [
+      "4500"
+    ],
+    [
+      "5000"
+    ],
+    [
+      "5500"
+    ],
+    [
+      "6000"
+    ],
+    [
+      "6500"
+    ],
+    [
+      "7000"
+    ],
+    [
+      "7500"
+    ],
+    [
+      "8000"
+    ],
+    [
+      "8500"
+    ],
+    [
+      "9000"
+    ],
+    [
+      "9500"
+    ],
+    [
+      "10000"
+    ]
+  ]
+}

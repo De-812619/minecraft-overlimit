@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -114,6 +115,9 @@ final class EventMobs {
 		return 1;
 	}
 
+	/** 生存数に入れる半径。湧き（水平 16、高さ ±5）より広く、壁越しの発光が届く距離。 */
+	private static final double NR_KEEP_SQ = 32.0D * 32.0D;
+
 	/** #nr_alive・#nr_ghast_alive をウェーブ個体数で書く。 */
 	static int nrAlive(CommandContext<CommandSourceStack> ctx) {
 		MinecraftServer server = ctx.getSource().getServer();
@@ -122,14 +126,25 @@ final class EventMobs {
 		for (Entity e : HotTick.snapshot()) {
 			if (e.isRemoved()) continue;
 			Set<String> tags = e.entityTags();
-			if (tags.contains("overlimit.nr_wave")) {
-				alive++;
-				if (tags.contains("overlimit.nr_ghast")) ghast++;
-			}
+			if (!tags.contains("overlimit.nr_wave") || e.level().dimension() != Level.NETHER) continue;
+			if (tags.contains("overlimit.nr_ghast")) ghast++;
+			if (nrInKeep(e)) alive++;
 		}
 		Scores.set(server, "#nr_alive", alive);
 		Scores.set(server, "#nr_ghast_alive", ghast);
 		return 1;
+	}
+
+	/** ネザーにいるサバイバル／アドベンチャーから 32 マス以内。 */
+	private static boolean nrInKeep(Entity entity) {
+		if (!(entity.level() instanceof ServerLevel level)) return false;
+		for (ServerPlayer player : level.players()) {
+			if (!player.entityTags().contains("overlimit.in_nether")) continue;
+			GameType mode = player.gameMode.getGameModeForPlayer();
+			if (mode == GameType.CREATIVE || mode == GameType.SPECTATOR) continue;
+			if (player.distanceToSqr(entity) <= NR_KEEP_SQ) return true;
+		}
+		return false;
 	}
 
 	/** #cc_alive・#cc_ghast_alive をウェーブ個体数で書く。 */

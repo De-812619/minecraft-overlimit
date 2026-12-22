@@ -1,0 +1,142 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_block"
+    },
+    "title": {
+      "translate": "overlimit.title.rank.disaster"
+    },
+    "description": {
+      "translate": "overlimit.title.desc.disaster"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "overlimit:title/root",
+  "criteria": {
+    "50": {
+      "trigger": "minecraft:impossible"
+    },
+    "100": {
+      "trigger": "minecraft:impossible"
+    },
+    "150": {
+      "trigger": "minecraft:impossible"
+    },
+    "200": {
+      "trigger": "minecraft:impossible"
+    },
+    "250": {
+      "trigger": "minecraft:impossible"
+    },
+    "300": {
+      "trigger": "minecraft:impossible"
+    },
+    "350": {
+      "trigger": "minecraft:impossible"
+    },
+    "400": {
+      "trigger": "minecraft:impossible"
+    },
+    "450": {
+      "trigger": "minecraft:impossible"
+    },
+    "500": {
+      "trigger": "minecraft:impossible"
+    },
+    "550": {
+      "trigger": "minecraft:impossible"
+    },
+    "600": {
+      "trigger": "minecraft:impossible"
+    },
+    "650": {
+      "trigger": "minecraft:impossible"
+    },
+    "700": {
+      "trigger": "minecraft:impossible"
+    },
+    "750": {
+      "trigger": "minecraft:impossible"
+    },
+    "800": {
+      "trigger": "minecraft:impossible"
+    },
+    "850": {
+      "trigger": "minecraft:impossible"
+    },
+    "900": {
+      "trigger": "minecraft:impossible"
+    },
+    "950": {
+      "trigger": "minecraft:impossible"
+    },
+    "1000": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "50"
+    ],
+    [
+      "100"
+    ],
+    [
+      "150"
+    ],
+    [
+      "200"
+    ],
+    [
+      "250"
+    ],
+    [
+      "300"
+    ],
+    [
+      "350"
+    ],
+    [
+      "400"
+    ],
+    [
+      "450"
+    ],
+    [
+      "500"
+    ],
+    [
+      "550"
+    ],
+    [
+      "600"
+    ],
+    [
+      "650"
+    ],
+    [
+      "700"
+    ],
+    [
+      "750"
+    ],
+    [
+      "800"
+    ],
+    [
+      "850"
+    ],
+    [
+      "900"
+    ],
+    [
+      "950"
+    ],
+    [
+      "1000"
+    ]
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "overlimit:title/gear/netherite_helmet_5",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "overlimit:title/gear/netherite_boots_5",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "overlimit:title/gear/netherite_leggings_5",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "overlimit:title/gear/netherite_chestplate_5",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "overlimit:title/gear/netherite_sword_5",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "overlimit:title/gear/netherite_axe_5",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "overlimit:title/gear/netherite_pickaxe_5",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

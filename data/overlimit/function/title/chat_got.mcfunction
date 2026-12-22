@@ -1,0 +1,1 @@
+$tellraw @s [{"translate":"overlimit.cmd.prefix","color":"gold"},{"translate":"overlimit.title.chat.got","color":"gray","with":[{"translate":"$(rank)","color":"$(color)"},{"score":{"name":"#disp","objective":"overlimit.const"}},{"translate":"$(msg)"}]}]

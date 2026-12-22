@@ -71,7 +71,7 @@ public final class OverlimitMod implements ModInitializer {
 		BloodWorldWeather.register();
 		PortalGate.register();
 		OverlimitCommands.register();
-		LOGGER.info("Overlimit phase 11: rank mobs when they load, attrition on combat damage");
+		LOGGER.info("Overlimit initialized");
 	}
 
 	private static void registerDntBonusPack() {

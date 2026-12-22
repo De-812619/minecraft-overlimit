@@ -20,53 +20,53 @@
         "sound": "minecraft:music.nether.nether_wastes"
       }
     },
-    "minecraft:visual/fog_color": "#330808",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
+        "spawn_costs": {},
         "spawns_by_category": {
           "creature": [
             {
               "type": "minecraft:strider",
-              "weight": 60,
               "count": {
                 "type": "minecraft:uniform",
-                "min_inclusive": 1,
-                "max_inclusive": 2
-              }
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "weight": 60
             }
           ],
           "monster": [
             {
               "type": "minecraft:ghast",
-              "weight": 50,
-              "count": 4
+              "count": 4,
+              "weight": 50
             },
             {
               "type": "minecraft:zombified_piglin",
-              "weight": 100,
-              "count": 4
+              "count": 4,
+              "weight": 100
             },
             {
               "type": "minecraft:magma_cube",
-              "weight": 2,
-              "count": 4
+              "count": 4,
+              "weight": 2
             },
             {
               "type": "minecraft:enderman",
-              "weight": 1,
-              "count": 4
+              "count": 4,
+              "weight": 1
             },
             {
               "type": "minecraft:piglin",
-              "weight": 15,
-              "count": 4
+              "count": 4,
+              "weight": 15
             }
           ]
-        },
-        "spawn_costs": {}
+        }
       },
       "modifier": "overlay"
-    }
+    },
+    "minecraft:visual/fog_color": "#330808"
   },
   "carvers": "minecraft:nether_cave",
   "downfall": 0.0,

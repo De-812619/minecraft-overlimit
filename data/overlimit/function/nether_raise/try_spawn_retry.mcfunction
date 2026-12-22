@@ -1,9 +1,4 @@
-execute store result score #nr_ox overlimit.const run random value -16..16
-execute store result score #nr_oz overlimit.const run random value -16..16
-execute store result storage overlimit:nr spawn.x int 1 run scoreboard players get #nr_ox overlimit.const
-execute store result storage overlimit:nr spawn.z int 1 run scoreboard players get #nr_oz overlimit.const
-execute store success score #nr_sok overlimit.const run function overlimit:nether_raise/spawn_at with storage overlimit:nr spawn
-execute if score #nr_sok overlimit.const matches 1 run return 1
-scoreboard players add #nr_sretry overlimit.const 1
-execute if score #nr_sretry overlimit.const matches ..2 run return run function overlimit:nether_raise/try_spawn_retry
-return fail
+# 開始方位はランダム。水平12から24へ、8方位を一周する。空振りは予算を使わない。
+execute store result score #nr_dir overlimit.const run random value 0..7
+scoreboard players set #nr_dleft overlimit.const 8
+return run function overlimit:nether_raise/try_dirs

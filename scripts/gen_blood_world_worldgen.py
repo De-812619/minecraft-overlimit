@@ -20,7 +20,7 @@ from overworld_biome_builder import OverworldBiomeBuilder
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_JAR = Path.home() / (
     "Library/Application Support/PrismLauncher/libraries/"
-    "com/mojang/minecraft/26.3/minecraft-26.3-client.jar"
+    "com/mojang/minecraft/26.4/minecraft-26.4-client.jar"
 )
 JAR = Path(os.environ.get("MC_JAR", DEFAULT_JAR))
 
@@ -135,12 +135,24 @@ def nether_floor_rule() -> dict:
     }
 
 
-def inject_nether_surface(ns: dict) -> None:
-    # sequence は先に当たったものが勝つ。末尾に足すと OW の草／土が先に決まり、
-    # ナイリウム置き換えが走らない（真紅・歪みの森が草原に見える）。
-    # bedrock の直後＝OW 地表より前へ入れる。
-    seq = ns["surface_rule"]["sequence"]
-    seq.insert(1, nether_floor_rule())
+def build_material_rules(z: zipfile.ZipFile) -> None:
+    mr_root = ROOT / "data/overlimit/worldgen/material_rule"
+    bw_mr_root = mr_root / "bw"
+    bw_mr_root.mkdir(parents=True, exist_ok=True)
+
+    for sub in ("surface", "biome_surface", "under_biome_surface"):
+        raw = z.read(f"data/minecraft/worldgen/material_rule/overworld/{sub}.json").decode()
+        text = remap_surface_beaches(raw)
+        text = text.replace('"minecraft:overworld/biome_surface"', '"overlimit:bw/biome_surface"')
+        text = text.replace('"minecraft:overworld/under_biome_surface"', '"overlimit:bw/under_biome_surface"')
+        (bw_mr_root / f"{sub}.json").write_text(text + "\n", encoding="utf-8")
+
+    ow_mr_raw = z.read("data/minecraft/worldgen/material_rule/overworld.json").decode()
+    ow_mr_raw = ow_mr_raw.replace('"minecraft:overworld/surface"', '"overlimit:bw/surface"')
+    ow_mr = json.loads(ow_mr_raw)
+    # sequence は先に当たったものが勝つ。bedrock の直後＝OW 地表より前へ入れる。
+    ow_mr["sequence"].insert(1, nether_floor_rule())
+    write_json(mr_root / "blood_world.json", ow_mr)
 
 
 def copy_bw_biomes(z: zipfile.ZipFile) -> None:
@@ -186,11 +198,11 @@ def main() -> None:
     df_root = ROOT / "data/overlimit/worldgen/density_function"
     write_json(
         df_root / "shift_x.json",
-        {"type": "minecraft:add", "argument1": "minecraft:shift_x", "argument2": SHIFT_X},
+        {"type": "minecraft:add", "left": "minecraft:shift_x", "right": SHIFT_X},
     )
     write_json(
         df_root / "shift_z.json",
-        {"type": "minecraft:add", "argument1": "minecraft:shift_z", "argument2": SHIFT_Z},
+        {"type": "minecraft:add", "left": "minecraft:shift_z", "right": SHIFT_Z},
     )
 
     with zipfile.ZipFile(JAR) as z:
@@ -201,9 +213,10 @@ def main() -> None:
             out.write_text(rewrite(z.read(src).decode()) + "\n", encoding="utf-8")
 
         raw = z.read("data/minecraft/worldgen/noise_settings/overworld.json").decode()
-        ns = json.loads(remap_surface_beaches(rewrite(raw)))
-        inject_nether_surface(ns)
+        ns = json.loads(rewrite(raw))
+        ns["material_rule"] = "overlimit:blood_world"
         write_json(ROOT / "data/overlimit/worldgen/noise_settings/blood_world.json", ns)
+        build_material_rules(z)
         copy_bw_biomes(z)
 
     remapped = write_biome_source()

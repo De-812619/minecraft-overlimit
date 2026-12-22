@@ -1,0 +1,204 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:vanishing_curse": 1,
+                "minecraft:unbreaking": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:protection": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "minecraft:thorns": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:feather_falling": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "overlimit:sky_walk": 1
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:vanishing_curse": 1,
+                "minecraft:unbreaking": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:protection": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "minecraft:thorns": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:feather_falling": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "overlimit:cat_foot": 1
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:vanishing_curse": 1,
+                "minecraft:unbreaking": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:protection": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "minecraft:thorns": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "overlimit:sky_walk": 1,
+                "overlimit:cat_foot": 1
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:vanishing_curse": 1,
+                "minecraft:unbreaking": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:protection": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "minecraft:feather_falling": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "overlimit:sky_walk": 1,
+                "overlimit:cat_foot": 1
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:vanishing_curse": 1,
+                "minecraft:unbreaking": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:thorns": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:feather_falling": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "overlimit:sky_walk": 1,
+                "overlimit:cat_foot": 1
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:vanishing_curse": 1,
+                "minecraft:protection": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "minecraft:thorns": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 10
+                },
+                "minecraft:feather_falling": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 10
+                },
+                "overlimit:sky_walk": 1,
+                "overlimit:cat_foot": 1
+              },
+              "add": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

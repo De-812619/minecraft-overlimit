@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -59,7 +58,7 @@ final class Berserker {
 		int pct = 0;
 		if (max > 0.0) {
 			double missing = 1.0 - (player.getHealth() / max);
-			pct = Mth.clamp((int) Math.floor(missing * 100.0), 0, MAX_BONUS_PCT);
+			pct = Math.clamp((int) Math.floor(missing * 100.0), 0, MAX_BONUS_PCT);
 		}
 		if (LAST_PCT.getOrDefault(id, -1) == pct) {
 			return;

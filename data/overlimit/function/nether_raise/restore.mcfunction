@@ -6,7 +6,7 @@ bossbar set overlimit:nether_raise color yellow
 execute store result bossbar overlimit:nether_raise max run scoreboard players get #nr_time_max overlimit.const
 bossbar set overlimit:nether_raise style progress
 bossbar set overlimit:nether_raise visible true
-bossbar set overlimit:nether_raise players @a[predicate=overlimit:in_nether]
+bossbar set overlimit:nether_raise players @a[tag=overlimit.in_nether]
 execute if entity @a[tag=overlimit.nr_core] run effect give @a[tag=overlimit.nr_core] minecraft:glowing 1000000 0 true
 execute if score #nr_phase overlimit.const matches 1 run scoreboard players operation #nr_int overlimit.const = #nr_int1 overlimit.const
 execute if score #nr_phase overlimit.const matches 2 run scoreboard players operation #nr_int overlimit.const = #nr_int2 overlimit.const

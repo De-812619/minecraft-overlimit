@@ -59,6 +59,8 @@ scoreboard players set #1000 overlimit.const 1000
 scoreboard players set #60 overlimit.const 60
 scoreboard players set #50 overlimit.const 50
 scoreboard players set #100 overlimit.const 100
+scoreboard players set #200 overlimit.const 200
+scoreboard players set #500 overlimit.const 500
 scoreboard players set #23460 overlimit.const 23460
 scoreboard players set #11460 overlimit.const 11460
 scoreboard players set #24000 overlimit.const 24000
@@ -184,6 +186,15 @@ scoreboard objectives add overlimit.hd_pz dummy
 scoreboard objectives add overlimit.hd_pok dummy
 scoreboard objectives add overlimit.hd_pore dummy
 scoreboard objectives add overlimit.hd_prev_life dummy
+scoreboard objectives add overlimit.tk.warn dummy
+scoreboard objectives add overlimit.tk.dang dummy
+scoreboard objectives add overlimit.tk.cris dummy
+scoreboard objectives add overlimit.tk.disa dummy
+scoreboard objectives add overlimit.tp.warn dummy
+scoreboard objectives add overlimit.tp.dang dummy
+scoreboard objectives add overlimit.tp.cris dummy
+scoreboard objectives add overlimit.tp.disa dummy
+scoreboard objectives add ol.title trigger
 
 team add overlimit
 team modify overlimit friendlyFire false
@@ -205,6 +216,10 @@ advancement revoke @a only overlimit:enchant/anvil_cap
 advancement revoke @a only overlimit:blood_moon/on_kill
 advancement revoke @a only overlimit:portal/light
 advancement revoke @a only overlimit:item/unlimited_hit
+advancement revoke @a only overlimit:title/hook_warning
+advancement revoke @a only overlimit:title/hook_danger
+advancement revoke @a only overlimit:title/hook_crisis
+advancement revoke @a only overlimit:title/hook_disaster
 
 bossbar add overlimit:blood_moon {"translate": "overlimit.event.blood_moon","color":"dark_red","bold":true}
 bossbar set overlimit:blood_moon color red

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "overlimit-gametest",
+  "version": "1.0.0",
+  "name": "Over Limit GameTest",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.de812619.overlimit.gametest.OverlimitGameTests"
+    ]
+  },
+  "depends": {
+    "overlimit": "*"
+  }
+}

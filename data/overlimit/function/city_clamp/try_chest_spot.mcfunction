@@ -1,4 +1,6 @@
-execute if entity @e[type=minecraft:marker,tag=overlimit.cc_reward_chest,distance=..0.8] run return run function overlimit:city_clamp/fill_chest
+# 既存の報酬チェストなら中身を足す。壊したあとのマーカーだけでは成功扱いにしない。
+execute if entity @e[type=minecraft:marker,tag=overlimit.cc_reward_chest,distance=..0.8] if block ~ ~ ~ minecraft:chest run return run function overlimit:city_clamp/fill_chest
+kill @e[type=minecraft:marker,tag=overlimit.cc_reward_chest,distance=..0.8]
 execute if block ~ ~ ~ #overlimit:reward_chest_keep run return fail
 execute unless block ~ ~ ~ #overlimit:reward_chest_ok run return fail
 setblock ~ ~ ~ minecraft:chest

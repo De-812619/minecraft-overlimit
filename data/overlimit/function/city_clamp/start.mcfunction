@@ -13,7 +13,7 @@ scoreboard players set #cc_boss overlimit.const 0
 scoreboard players set #cc_spawn_t overlimit.const 0
 scoreboard players set #cc_dwell overlimit.const 0
 scoreboard players set #cc_gather_t overlimit.const 0
-execute store result score #cc_pc_prev overlimit.const if entity @a[predicate=overlimit:in_the_end,gamemode=!spectator]
+execute store result score #cc_pc_prev overlimit.const if entity @a[tag=overlimit.in_end,gamemode=!spectator]
 scoreboard players operation #cc_budget overlimit.const = #cc_budget1 overlimit.const
 scoreboard players operation #cc_int overlimit.const = #cc_int1 overlimit.const
 
@@ -28,10 +28,10 @@ execute store result bossbar overlimit:city_clamp max run scoreboard players get
 bossbar set overlimit:city_clamp visible true
 function overlimit:city_clamp/bossbar_name
 function overlimit:city_clamp/bossbar_value
-bossbar set overlimit:city_clamp players @a[predicate=overlimit:in_the_end]
+bossbar set overlimit:city_clamp players @a[tag=overlimit.in_end]
 
-title @a[predicate=overlimit:in_the_end] times 10 70 20
-title @a[predicate=overlimit:in_the_end] title {"translate": "overlimit.event.city_clamp","color":"blue","bold":true}
-execute as @a[predicate=overlimit:in_the_end] at @s run playsound minecraft:entity.wither.spawn player @s ~ ~ ~ 0.45 0.55
-tellraw @a[predicate=overlimit:in_the_end] {"translate":"overlimit.msg.cc.start","color":"blue","with":[{"nbt":"target.x","storage":"overlimit:cc","color":"aqua"},{"nbt":"target.y","storage":"overlimit:cc","color":"aqua"},{"nbt":"target.z","storage":"overlimit:cc","color":"aqua"},{"score":{"name":"#heat","objective":"overlimit.const"},"color":"gold"}]}
+title @a[tag=overlimit.in_end] times 10 70 20
+title @a[tag=overlimit.in_end] title {"translate": "overlimit.event.city_clamp","color":"blue","bold":true}
+execute as @a[tag=overlimit.in_end] at @s run playsound minecraft:entity.wither.spawn player @s ~ ~ ~ 0.45 0.55
+tellraw @a[tag=overlimit.in_end] {"translate":"overlimit.msg.cc.start","color":"blue","with":[{"nbt":"target.x","storage":"overlimit:cc","color":"aqua"},{"nbt":"target.y","storage":"overlimit:cc","color":"aqua"},{"nbt":"target.z","storage":"overlimit:cc","color":"aqua"},{"score":{"name":"#heat","objective":"overlimit.const"},"color":"gold"}]}
 function overlimit:city_clamp/begin_combat

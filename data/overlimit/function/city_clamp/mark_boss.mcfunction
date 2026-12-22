@@ -1,4 +1,5 @@
 tag @s remove overlimit.cc_new
+scoreboard players add #cc_alive overlimit.const 1
 function overlimit:mob/make_disaster
 data merge entity @s {drop_chances:{head:0.0f,mainhand:0.0f}}
 attribute @s minecraft:follow_range modifier add overlimit:cc_follow 24 add_value

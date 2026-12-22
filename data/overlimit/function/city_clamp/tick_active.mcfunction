@@ -7,21 +7,21 @@ execute in minecraft:the_end as @e[type=minecraft:armor_stand,tag=overlimit.cc_w
 execute if score #cc_wpc overlimit.const matches 0 run function overlimit:city_clamp/spawn_waypoint with storage overlimit:cc target
 execute if score #cc_wpc overlimit.const matches 2.. run function overlimit:city_clamp/spawn_waypoint with storage overlimit:cc target
 
-execute unless entity @a[predicate=overlimit:in_the_end,gamemode=!spectator] run return run function overlimit:city_clamp/pause
+execute unless entity @a[tag=overlimit.in_end,gamemode=!spectator] run return run function overlimit:city_clamp/pause
 execute if score #cc_combat overlimit.const matches 1 as @a[tag=overlimit.cc_core] unless predicate overlimit:in_the_end run function overlimit:city_clamp/transfer_core
-execute if score #cc_combat overlimit.const matches 1 unless entity @a[tag=overlimit.cc_core,predicate=overlimit:in_the_end,gamemode=!spectator] run function overlimit:city_clamp/transfer_core
-execute if score #cc_combat overlimit.const matches 1 unless entity @a[tag=overlimit.cc_core,predicate=overlimit:in_the_end,gamemode=!spectator] run return run function overlimit:city_clamp/pause
+execute if score #cc_combat overlimit.const matches 1 unless entity @a[tag=overlimit.cc_core,tag=overlimit.in_end,gamemode=!spectator] run function overlimit:city_clamp/transfer_core
+execute if score #cc_combat overlimit.const matches 1 unless entity @a[tag=overlimit.cc_core,tag=overlimit.in_end,gamemode=!spectator] run return run function overlimit:city_clamp/pause
 
 execute if score #cc_paused overlimit.const matches 1 run function overlimit:city_clamp/resume
 execute in minecraft:the_end as @e[type=minecraft:armor_stand,tag=overlimit.cc_waypoint] run function overlimit:city_clamp/ensure_waypoint
 
-execute store result score #cc_pc overlimit.const if entity @a[predicate=overlimit:in_the_end,gamemode=!spectator]
+execute store result score #cc_pc overlimit.const if entity @a[tag=overlimit.in_end,gamemode=!spectator]
 execute if score #cc_pc overlimit.const > #cc_pc_prev overlimit.const run function overlimit:city_clamp/refresh_waypoint
 scoreboard players operation #cc_pc_prev overlimit.const = #cc_pc overlimit.const
 
 execute if score #cc_combat overlimit.const matches 1 as @a[tag=overlimit.cc_core,scores={overlimit.cc_deaths=1..}] run return run function overlimit:city_clamp/end_fail
 
-bossbar set overlimit:city_clamp players @a[predicate=overlimit:in_the_end]
+bossbar set overlimit:city_clamp players @a[tag=overlimit.in_end]
 function overlimit:city_clamp/bossbar_value
 function overlimit:city_clamp/bossbar_name
 
